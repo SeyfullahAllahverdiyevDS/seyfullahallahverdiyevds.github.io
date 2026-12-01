@@ -1,28 +1,115 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="az">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seyfullah Allahverdiyev | Data Scientist</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
-    h1 { margin-bottom: 4px; }
-    .title { color: #555; margin-top: 0; }
-    a { color: #0a66c2; }
+    :root { --accent: #2c5282; --muted: #555; --bg: #f7f9fc; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: var(--bg); color: #222; line-height: 1.6; }
+    header { background: #1f2d3d; color: #fff; padding: 48px 20px; text-align: center; }
+    header h1 { margin: 0 0 6px; font-size: 2.2em; }
+    header p { margin: 0; color: #cfd8e3; }
+    main { max-width: 860px; margin: 0 auto; padding: 20px; }
+    section { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    h2 { color: var(--accent); margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    h3 { margin-bottom: 4px; }
+    .meta { color: var(--muted); font-size: 0.95em; margin-top: 0; }
+    .tags span { display: inline-block; background: #e2e8f0; color: #1a202c; padding: 4px 10px; border-radius: 14px; margin: 3px; font-size: 0.9em; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+    footer { text-align: center; color: var(--muted); padding: 20px; font-size: 0.9em; }
   </style>
 </head>
 <body>
+
+<header>
   <h1>Seyfullah Allahverdiyev</h1>
-  <p class="title">Data Scientist · Bakı, Azərbaycan</p>
+  <p>Data Scientist · Yasamal, Bakı, Azərbaycan</p>
+</header>
 
-  <h2>Haqqında</h2>
-  <p>Buraya özün haqqında 3–4 cümlə yaz.</p>
+<main>
 
-  <h2>Əlaqə</h2>
-  <p>
-    <a href="mailto:emailin@example.com">E-poçt</a> ·
-    <a href="https://linkedin.com/in/profilin">LinkedIn</a> ·
-    <a href="https://github.com/SeyfullahAllahverdiyevDS">GitHub</a>
-  </p>
+  <section>
+    <h2>Haqqında</h2>
+    <p>Data Science sahəsində güclü akademik və praktiki baza olan Data Scientist-əm. Təcrübəm statistik modelləşdirmə, proqnozlaşdırma və maşın öyrənməsi üzərində qurulub. Python, R və SPSS ilə məlumat analizi aparıram, TensorFlow, Keras və PyTorch ilə dərin öyrənmə üzrə bilik toplamışam. Əlavə olaraq, hərbi simulyasiya sistemləri üçün verilənlər bazaları qurmaq və server infrastrukturunu idarə etmək təcrübəm var.</p>
+  </section>
+
+  <section>
+    <h2>Bacarıqlar</h2>
+    <div class="tags">
+      <span>Python</span><span>R</span><span>SQL</span><span>SPSS</span>
+      <span>Machine Learning</span><span>Deep Learning</span><span>Statistical Modeling</span><span>Data Analysis</span>
+      <span>Scikit-learn</span><span>TensorFlow</span><span>Keras</span><span>PyTorch</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Layihələr</h2>
+    <h3>Magistr tezisi: Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</h3>
+    <p class="meta">Baku State University · 2023</p>
+    <p>Buraya layihənin qısa təsvirini, istifadə olunan dataseti, modelləri və əldə edilən nəticəni yaz.</p>
+    <div class="tags"><span>Python</span><span>Deep Learning</span><span>TensorFlow</span></div>
+  </section>
+
+  <section>
+    <h2>Təcrübə</h2>
+    <h3>Engineer Instructor · Military Administration Institute</h3>
+    <p class="meta">Mart 2025 – İyul 2026</p>
+    <ul>
+      <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
+      <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və təmin etdi.</li>
+      <li>Məlumat ehtiyatlarının təhlükəsizliyi üçün backup proseslərini idarə etdi.</li>
+    </ul>
+
+    <h3>Data Science Intern · QSS Analytics</h3>
+    <p class="meta">Avqust 2022 – Noyabr 2022</p>
+    <ul>
+      <li>Python, R və SPSS ilə məlumat analizi, statistik modelləşdirmə və proqnozlaşdırma apardı.</li>
+      <li>Xam məlumatları təmizlədi və modelin performansını artırmaq üçün xüsusiyyətlər (features) hazırladı.</li>
+      <li>R və SPSS üzrə kurs iştirakçılarına mentorluq etdi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Təhsil</h2>
+    <h3>Baku State University · Magistr, Computer Science</h3>
+    <p class="meta">Sentyabr 2021 – Fevral 2023</p>
+    <h3>Baku Engineering University · Bakalavr, Information Technology</h3>
+    <p class="meta">Sentyabr 2017 – İyul 2021</p>
+  </section>
+
+  <section>
+    <h2>Sertifikatlar</h2>
+    <ul>
+      <li>Python: Data Science and Machine Learning, Udemy</li>
+      <li><a href="#">DeepLearning.AI: Introduction to TensorFlow for AI, Machine Learning and Deep Learning</a></li>
+      <li><a href="#">DeepLearning.AI: Convolutional Neural Networks in TensorFlow</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dillər</h2>
+    <ul>
+      <li>Azərbaycanca: Ana dili</li>
+      <li>Türkcə: C1</li>
+      <li>İngiliscə: B1</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Əlaqə</h2>
+    <p>
+      <a href="mailto:s.allahverdiyev.ds@gmail.com">E-poçt</a> ·
+      <a href="https://linkedin.com/in/aseyfullah">LinkedIn</a> ·
+      <a href="https://github.com/Seyfullah12dr">GitHub</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>© 2026 Seyfullah Allahverdiyev</footer>
+
 </body>
 </html>
