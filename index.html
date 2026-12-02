@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Seyfullah Allahverdiyev - Data Scientist. Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə.">
+  <meta name="theme-color" content="#0b1220">
   <title>Seyfullah Allahverdiyev | Data Scientist</title>
   <style>
     :root {
@@ -18,167 +19,146 @@
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
     }
     a { color: var(--accent-2); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
     section { padding: 90px 20px; }
     .container { max-width: 1040px; margin: 0 auto; }
-    h2 { font-size: 2em; margin-bottom: 8px; }
+    h1, h2, h3 { line-height: 1.25; }
+    h2 { font-size: clamp(1.7em, 3.5vw, 2.2em); margin-bottom: 8px; }
     .eyebrow {
-      color: var(--accent-2);
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-size: 0.8em;
-      font-weight: 600;
-      margin-bottom: 8px;
+      color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.15em;
+      font-size: 0.78em; font-weight: 600; margin-bottom: 10px;
     }
     .section-intro { color: var(--muted); margin-bottom: 40px; max-width: 640px; }
+    .alt { background: var(--surface); }
 
     /* Naviqasiya */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(11,18,32,0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,0.85); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    nav .container { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
-    .logo { font-weight: 700; color: var(--text); }
-    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); font-size: 0.95em; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     /* Hero */
     .hero {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      padding-top: 80px;
+      min-height: 100vh; display: flex; align-items: center; padding-top: 90px;
       background:
         radial-gradient(circle at 15% 20%, rgba(79,140,255,0.18), transparent 40%),
         radial-gradient(circle at 85% 80%, rgba(34,211,238,0.14), transparent 40%),
         var(--bg);
     }
-    .hero h1 {
-      font-size: clamp(2.6em, 6vw, 4.2em);
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
+    .hero h1 { font-size: clamp(2.6em, 6vw, 4.2em); margin-bottom: 14px; }
     .hero .role {
-      font-size: clamp(1.2em, 2.5vw, 1.6em);
+      font-size: clamp(1.15em, 2.5vw, 1.6em); font-weight: 600; margin-bottom: 20px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      font-weight: 600; margin-bottom: 20px;
     }
-    .hero p.lead { color: var(--muted); max-width: 620px; font-size: 1.08em; margin-bottom: 32px; }
+    .hero .lead { color: var(--muted); max-width: 620px; font-size: 1.08em; margin-bottom: 32px; }
     .btn {
       display: inline-block; padding: 12px 24px; border-radius: 10px;
-      font-weight: 600; margin-right: 10px; margin-bottom: 10px;
+      font-weight: 600; margin: 0 10px 10px 0; transition: opacity .2s, transform .2s;
     }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-    .btn:hover { text-decoration: none; opacity: 0.9; }
-    .hero-stats { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
     .hero-stats div { color: var(--muted); font-size: 0.9em; }
-    .hero-stats strong { display: block; color: var(--text); font-size: 1.5em; }
+    .hero-stats strong { display: block; color: var(--text); font-size: 1.4em; }
 
     /* Haqqında */
     .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
     .about-grid p { color: var(--muted); margin-bottom: 14px; }
-    .info-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
-    }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
     .info-card h3 { margin-bottom: 14px; font-size: 1.05em; }
-    .info-card li { list-style: none; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .info-card li { list-style: none; color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--border); }
     .info-card li:last-child { border-bottom: none; }
-    .info-card li strong { color: var(--text); }
+    .info-card li strong { color: var(--text); display: block; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; }
 
     /* Bacarıqlar */
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
     .skill-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px;
-      transition: transform .2s, border-color .2s;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; transition: transform .2s, border-color .2s;
     }
     .skill-box:hover { transform: translateY(-4px); border-color: var(--accent); }
     .skill-box h3 { margin-bottom: 14px; font-size: 1em; color: var(--accent-2); }
     .chip {
-      display: inline-block; background: var(--surface-2); color: var(--text);
-      padding: 5px 12px; border-radius: 20px; margin: 4px 4px 4px 0; font-size: 0.88em;
-      border: 1px solid var(--border);
+      display: inline-block; background: var(--surface); color: var(--text);
+      padding: 5px 12px; border-radius: 20px; margin: 4px 4px 4px 0;
+      font-size: 0.88em; border: 1px solid var(--border);
     }
 
     /* Layihələr */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
     .project-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px;
-      transition: transform .2s, border-color .2s;
-      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px; max-width: 640px; transition: transform .2s, border-color .2s;
     }
     .project-card:hover { transform: translateY(-4px); border-color: var(--accent-2); }
-    .project-card .tag { color: var(--accent-2); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
-    .project-card h3 { font-size: 1.2em; margin-bottom: 10px; }
-    .project-card p { color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
-    .project-card .chips { margin-bottom: 16px; }
+    .project-card .tag { color: var(--accent-2); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .project-card h3 { font-size: 1.3em; margin-bottom: 12px; }
+    .project-card p { color: var(--muted); margin-bottom: 18px; }
+    .project-card .chips { margin-bottom: 18px; }
     .project-card .link { font-weight: 600; }
 
-    /* Təcrübə zaman xətti */
-    .timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--surface-2); }
-    .timeline-item { position: relative; margin-bottom: 40px; }
+    /* Təcrübə */
+    .timeline { position: relative; padding-left: 30px; border-left: 2px solid var(--surface-2); }
+    .timeline-item { position: relative; margin-bottom: 44px; }
+    .timeline-item:last-child { margin-bottom: 0; }
     .timeline-item::before {
-      content: ""; position: absolute; left: -36px; top: 6px;
-      width: 14px; height: 14px; border-radius: 50%;
+      content: ""; position: absolute; left: -38px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
       background: var(--accent); box-shadow: 0 0 0 4px rgba(79,140,255,0.2);
     }
     .timeline-item .date { color: var(--accent-2); font-size: 0.9em; font-weight: 600; }
-    .timeline-item h3 { font-size: 1.2em; margin: 4px 0; }
+    .timeline-item h3 { font-size: 1.25em; margin: 4px 0; }
     .timeline-item .org { color: var(--muted); margin-bottom: 10px; font-style: italic; }
     .timeline-item ul { padding-left: 18px; color: var(--muted); }
     .timeline-item li { margin-bottom: 6px; }
 
     /* Təhsil və sertifikatlar */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-    .edu-item, .cert-item {
+    .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 22px; margin-bottom: 16px;
     }
-    .edu-item h3, .cert-item h3 { font-size: 1.05em; margin-bottom: 6px; }
-    .edu-item p, .cert-item p { color: var(--muted); font-size: 0.95em; }
-    .cert-item a { font-size: 0.95em; }
-
-    /* Dillər */
-    .languages { display: flex; gap: 16px; flex-wrap: wrap; }
-    .lang {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px 26px;
-    }
-    .lang strong { display: block; font-size: 1.05em; }
-    .lang span { color: var(--muted); font-size: 0.9em; }
+    .card h3 { font-size: 1.05em; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.95em; }
 
     /* Əlaqə */
     .contact { text-align: center; }
-    .contact p.lead { color: var(--muted); margin: 10px auto 30px; max-width: 520px; }
+    .contact .lead { color: var(--muted); margin: 10px auto 30px; max-width: 520px; }
     .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
     footer { text-align: center; color: var(--muted); padding: 30px 20px; border-top: 1px solid var(--border); font-size: 0.9em; }
 
-    /* Animasiya */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    /* Animasiya: JS aktivdirsə gizlənir, deyilsə həmişə görünür */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
 
     /* Mobil */
     @media (max-width: 760px) {
       section { padding: 70px 18px; }
       .about-grid, .two-col { grid-template-columns: 1fr; }
-      .nav-links { gap: 14px; font-size: 0.85em; }
-      nav .container { flex-direction: column; gap: 8px; }
-      .hero-stats { gap: 20px; }
+      .nav-links { gap: 14px; font-size: 0.85em; justify-content: center; }
+      nav .container { flex-direction: column; gap: 8px; padding: 10px 16px; }
+      .hero-stats { gap: 22px; }
+      .timeline { padding-left: 22px; }
+      .timeline-item::before { left: -30px; }
     }
   </style>
 </head>
@@ -186,19 +166,19 @@
 
 <nav>
   <div class="container">
-    <div class="logo">SA.</div>
+    <a class="logo" href="#top" aria-label="Ana səhifə">SA.</a>
     <div class="nav-links">
       <a href="#haqqinda">Haqqında</a>
       <a href="#bacariqlar">Bacarıqlar</a>
       <a href="#layiheler">Layihələr</a>
-      <a href="#teçrube">Təcrübə</a>
+      <a href="#tecrube">Təcrübə</a>
       <a href="#tehsil">Təhsil</a>
       <a href="#elaqe">Əlaqə</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="container">
     <p class="eyebrow">Salam, mən</p>
     <h1>Seyfullah Allahverdiyev</h1>
@@ -206,6 +186,7 @@
     <p class="lead">Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə üzrə işləyirəm. Məlumatdan qərar qəbul etməyə kömək edən modellər qurmağı sevirəm.</p>
     <a class="btn btn-primary" href="#layiheler">Layihələrə bax</a>
     <a class="btn btn-ghost" href="#elaqe">Əlaqə saxla</a>
+    <a class="btn btn-ghost" href="cv.pdf" download>CV-ni yüklə</a>
     <div class="hero-stats">
       <div><strong>Python</strong>Əsas proqramlaşdırma dili</div>
       <div><strong>TensorFlow · PyTorch</strong>Dərin öyrənmə</div>
@@ -219,27 +200,26 @@
     <div>
       <p class="eyebrow">Haqqımda</p>
       <h2>Akademik baza, praktiki təcrübə</h2>
-      <p>Data Science sahəsində güclü akademik və praktiki bazam var. QSS Analytics-də Data Science İntern kimi Python, R və SPSS ilə statistik modelləşdirmə və proqnozlaşdırma apardım, xam məlumatları təmizlədim və modellərin performansını artırmaq üçün xüsusiyyətlər hazırladım.</p>
-      <p>Magistr tezisimdə dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi üzərində işlədim. TensorFlow, Keras və PyTorch üzrə bilik toplamaq üçün DeepLearning.AI kurslarını tamamladım.</p>
+      <p>QSS Analytics-də Data Science İntern kimi Python, R və SPSS ilə statistik modelləşdirmə və proqnozlaşdırma apardım. Xam məlumatları təmizlədim və modellərin performansını artırmaq üçün xüsusiyyətlər (features) hazırladım.</p>
+      <p>Magistr tezisimdə dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi üzərində işlədim. TensorFlow, Keras və PyTorch üzrə biliyimi DeepLearning.AI və Udemy kursları ilə möhkəmləndirmişəm.</p>
     </div>
     <div class="info-card">
       <h3>Məlumat</h3>
       <ul>
-        <li><strong>Məkan:</strong> Yasamal, Bakı</li>
-        <li><strong>Dillər:</strong> Azərbaycanca, Türkcə (C1), İngiliscə (B1)</li>
-        <li><strong>Maraqlar:</strong> Dərin öyrənmə, proqnozlaşdırma, statistik analiz</li>
-        <li><strong>Açıq olduğum sahə:</strong> Data Science və ML rolları</li>
+        <li><strong>Məkan</strong>Bakı, Azərbaycan</li>
+        <li><strong>Təhsil</strong>MSc Computer Science, BSc Information Technology</li>
+        <li><strong>Dillər</strong>Azərbaycanca (ana dili), Türkcə (C1), İngiliscə (B1)</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="bacariqlar" style="background: var(--surface);">
+<section id="bacariqlar" class="alt">
   <div class="container">
     <div class="reveal">
       <p class="eyebrow">Bacarıqlar</p>
       <h2>Texniki alətlər və metodlar</h2>
-      <p class="section-intro">Gündəlik işdə istifadə etdiyim proqramlaşdırma dilləri, kitabxanalar və analitik yanaşmalar.</p>
+      <p class="section-intro">İşimdə istifadə etdiyim proqramlaşdırma dilləri, kitabxanalar və analitik yanaşmalar.</p>
     </div>
     <div class="skills-grid reveal">
       <div class="skill-box">
@@ -271,23 +251,23 @@
     <div class="reveal">
       <p class="eyebrow">Layihələr</p>
       <h2>Seçilmiş işlər</h2>
-      <p class="section-intro">Akademik və praktiki işlərimdən seçmələr.</p>
+      <p class="section-intro">Akademik işlərimdən seçmə.</p>
     </div>
-    <div class="projects-grid reveal">
-      <div class="project-card">
+    <div class="reveal">
+      <article class="project-card">
         <p class="tag">Magistr tezisi · Baku State University</p>
         <h3>Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</h3>
-        <p>Qısa təsvir burada olacaq: istifadə olunan məlumat, modelin strukturu və əldə edilən nəticə.</p>
+        <p>Dərin öyrənmə metodlarının hava proqnozunun dəqiqliyini artırmaq imkanlarını araşdırdığım magistr tezisi.</p>
         <div class="chips">
           <span class="chip">Python</span><span class="chip">Deep Learning</span><span class="chip">TensorFlow</span>
         </div>
-        <a class="link" href="#">Ətraflı →</a>
-      </div>
+        <a class="link" href="https://github.com/Seyfullah12dr" target="_blank" rel="noopener">GitHub-da bax →</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="teçrube" style="background: var(--surface);">
+<section id="tecrube" class="alt">
   <div class="container">
     <div class="reveal">
       <p class="eyebrow">Təcrübə</p>
@@ -302,7 +282,7 @@
         <ul>
           <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
           <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və sistemin fasiləsiz işləməsini təmin etdi.</li>
-          <li>Komanda üzvləri üçün məlumat ehtiyatlarının bütövlüyünü qorumaq məqsədilə backup proseslərini idarə etdi.</li>
+          <li>Məlumat ehtiyatlarının bütövlüyü üçün backup proseslərini idarə etdi.</li>
           <li>Çoxbölməli simulyasiya təlimlərini koordinasiya edən avtomatlaşdırılmış idarəetmə və kommunikasiya sistemlərinə nəzarət etdi.</li>
         </ul>
       </div>
@@ -328,26 +308,26 @@
     </div>
     <div class="two-col reveal" style="margin-top: 30px;">
       <div>
-        <div class="edu-item">
+        <div class="card">
           <h3>Baku State University · Magistr, Computer Science</h3>
           <p>Sentyabr 2021 – Fevral 2023</p>
-          <p>Magistr tezisi: Dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi</p>
+          <p>Magistr tezisi: Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</p>
         </div>
-        <div class="edu-item">
+        <div class="card">
           <h3>Baku Engineering University · Bakalavr, Information Technology</h3>
           <p>Sentyabr 2017 – İyul 2021</p>
         </div>
       </div>
       <div>
-        <div class="cert-item">
+        <div class="card">
           <h3>Python: Data Science and Machine Learning</h3>
           <p>Udemy</p>
         </div>
-        <div class="cert-item">
+        <div class="card">
           <h3>Introduction to TensorFlow for AI, Machine Learning and Deep Learning</h3>
           <p>DeepLearning.AI</p>
         </div>
-        <div class="cert-item">
+        <div class="card">
           <h3>Convolutional Neural Networks in TensorFlow</h3>
           <p>DeepLearning.AI</p>
         </div>
@@ -356,18 +336,7 @@
   </div>
 </section>
 
-<section style="padding-top: 0;">
-  <div class="container reveal">
-    <p class="eyebrow">Dillər</p>
-    <div class="languages" style="margin-top: 16px;">
-      <div class="lang"><strong>Azərbaycanca</strong><span>Ana dili</span></div>
-      <div class="lang"><strong>Türkcə</strong><span>Peşəkar səviyyə (C1)</span></div>
-      <div class="lang"><strong>İngiliscə</strong><span>Orta səviyyə (B1)</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="elaqe" style="background: var(--surface);">
+<section id="elaqe" class="alt">
   <div class="container contact reveal">
     <p class="eyebrow">Əlaqə</p>
     <h2>Birlikdə işləyək</h2>
@@ -385,6 +354,7 @@
 </footer>
 
 <script>
+  document.documentElement.classList.add('js');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -393,7 +363,6 @@
       }
     });
   }, { threshold: 0.12 });
-
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
