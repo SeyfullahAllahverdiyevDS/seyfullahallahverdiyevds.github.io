@@ -3,113 +3,399 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seyfullah Allahverdiyev - Data Scientist. Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə.">
   <title>Seyfullah Allahverdiyev | Data Scientist</title>
   <style>
-    :root { --accent: #2c5282; --muted: #555; --bg: #f7f9fc; }
-    * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; margin: 0; background: var(--bg); color: #222; line-height: 1.6; }
-    header { background: #1f2d3d; color: #fff; padding: 48px 20px; text-align: center; }
-    header h1 { margin: 0 0 6px; font-size: 2.2em; }
-    header p { margin: 0; color: #cfd8e3; }
-    main { max-width: 860px; margin: 0 auto; padding: 20px; }
-    section { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    h2 { color: var(--accent); margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
-    h3 { margin-bottom: 4px; }
-    .meta { color: var(--muted); font-size: 0.95em; margin-top: 0; }
-    .tags span { display: inline-block; background: #e2e8f0; color: #1a202c; padding: 4px 10px; border-radius: 14px; margin: 3px; font-size: 0.9em; }
-    ul { padding-left: 20px; }
-    a { color: var(--accent); }
-    footer { text-align: center; color: var(--muted); padding: 20px; font-size: 0.9em; }
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #17233a;
+      --text: #e6edf7;
+      --muted: #97a6bf;
+      --accent: #4f8cff;
+      --accent-2: #22d3ee;
+      --border: rgba(255,255,255,0.08);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    section { padding: 90px 20px; }
+    .container { max-width: 1040px; margin: 0 auto; }
+    h2 { font-size: 2em; margin-bottom: 8px; }
+    .eyebrow {
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .section-intro { color: var(--muted); margin-bottom: 40px; max-width: 640px; }
+
+    /* Naviqasiya */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11,18,32,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+    .logo { font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: 0.95em; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 80px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(79,140,255,0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(34,211,238,0.14), transparent 40%),
+        var(--bg);
+    }
+    .hero h1 {
+      font-size: clamp(2.6em, 6vw, 4.2em);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .hero .role {
+      font-size: clamp(1.2em, 2.5vw, 1.6em);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .hero p.lead { color: var(--muted); max-width: 620px; font-size: 1.08em; margin-bottom: 32px; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 10px;
+      font-weight: 600; margin-right: 10px; margin-bottom: 10px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+    .hero-stats { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+    .hero-stats div { color: var(--muted); font-size: 0.9em; }
+    .hero-stats strong { display: block; color: var(--text); font-size: 1.5em; }
+
+    /* Haqqında */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+    .about-grid p { color: var(--muted); margin-bottom: 14px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .info-card h3 { margin-bottom: 14px; font-size: 1.05em; }
+    .info-card li { list-style: none; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .info-card li:last-child { border-bottom: none; }
+    .info-card li strong { color: var(--text); }
+
+    /* Bacarıqlar */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .skill-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      transition: transform .2s, border-color .2s;
+    }
+    .skill-box:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .skill-box h3 { margin-bottom: 14px; font-size: 1em; color: var(--accent-2); }
+    .chip {
+      display: inline-block; background: var(--surface-2); color: var(--text);
+      padding: 5px 12px; border-radius: 20px; margin: 4px 4px 4px 0; font-size: 0.88em;
+      border: 1px solid var(--border);
+    }
+
+    /* Layihələr */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: transform .2s, border-color .2s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--accent-2); }
+    .project-card .tag { color: var(--accent-2); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .project-card h3 { font-size: 1.2em; margin-bottom: 10px; }
+    .project-card p { color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
+    .project-card .chips { margin-bottom: 16px; }
+    .project-card .link { font-weight: 600; }
+
+    /* Təcrübə zaman xətti */
+    .timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--surface-2); }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -36px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(79,140,255,0.2);
+    }
+    .timeline-item .date { color: var(--accent-2); font-size: 0.9em; font-weight: 600; }
+    .timeline-item h3 { font-size: 1.2em; margin: 4px 0; }
+    .timeline-item .org { color: var(--muted); margin-bottom: 10px; font-style: italic; }
+    .timeline-item ul { padding-left: 18px; color: var(--muted); }
+    .timeline-item li { margin-bottom: 6px; }
+
+    /* Təhsil və sertifikatlar */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .edu-item, .cert-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 16px;
+    }
+    .edu-item h3, .cert-item h3 { font-size: 1.05em; margin-bottom: 6px; }
+    .edu-item p, .cert-item p { color: var(--muted); font-size: 0.95em; }
+    .cert-item a { font-size: 0.95em; }
+
+    /* Dillər */
+    .languages { display: flex; gap: 16px; flex-wrap: wrap; }
+    .lang {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 26px;
+    }
+    .lang strong { display: block; font-size: 1.05em; }
+    .lang span { color: var(--muted); font-size: 0.9em; }
+
+    /* Əlaqə */
+    .contact { text-align: center; }
+    .contact p.lead { color: var(--muted); margin: 10px auto 30px; max-width: 520px; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    footer { text-align: center; color: var(--muted); padding: 30px 20px; border-top: 1px solid var(--border); font-size: 0.9em; }
+
+    /* Animasiya */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Mobil */
+    @media (max-width: 760px) {
+      section { padding: 70px 18px; }
+      .about-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; font-size: 0.85em; }
+      nav .container { flex-direction: column; gap: 8px; }
+      .hero-stats { gap: 20px; }
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>Seyfullah Allahverdiyev</h1>
-  <p>Data Scientist · Yasamal, Bakı, Azərbaycan</p>
+<nav>
+  <div class="container">
+    <div class="logo">SA.</div>
+    <div class="nav-links">
+      <a href="#haqqinda">Haqqında</a>
+      <a href="#bacariqlar">Bacarıqlar</a>
+      <a href="#layiheler">Layihələr</a>
+      <a href="#teçrube">Təcrübə</a>
+      <a href="#tehsil">Təhsil</a>
+      <a href="#elaqe">Əlaqə</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">Salam, mən</p>
+    <h1>Seyfullah Allahverdiyev</h1>
+    <p class="role">Data Scientist</p>
+    <p class="lead">Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə üzrə işləyirəm. Məlumatdan qərar qəbul etməyə kömək edən modellər qurmağı sevirəm.</p>
+    <a class="btn btn-primary" href="#layiheler">Layihələrə bax</a>
+    <a class="btn btn-ghost" href="#elaqe">Əlaqə saxla</a>
+    <div class="hero-stats">
+      <div><strong>Python</strong>Əsas proqramlaşdırma dili</div>
+      <div><strong>TensorFlow · PyTorch</strong>Dərin öyrənmə</div>
+      <div><strong>MSc</strong>Computer Science</div>
+    </div>
+  </div>
 </header>
 
-<main>
-
-  <section>
-    <h2>Haqqında</h2>
-    <p>Data Science sahəsində güclü akademik və praktiki baza olan Data Scientist-əm. Təcrübəm statistik modelləşdirmə, proqnozlaşdırma və maşın öyrənməsi üzərində qurulub. Python, R və SPSS ilə məlumat analizi aparıram, TensorFlow, Keras və PyTorch ilə dərin öyrənmə üzrə bilik toplamışam. Əlavə olaraq, hərbi simulyasiya sistemləri üçün verilənlər bazaları qurmaq və server infrastrukturunu idarə etmək təcrübəm var.</p>
-  </section>
-
-  <section>
-    <h2>Bacarıqlar</h2>
-    <div class="tags">
-      <span>Python</span><span>R</span><span>SQL</span><span>SPSS</span>
-      <span>Machine Learning</span><span>Deep Learning</span><span>Statistical Modeling</span><span>Data Analysis</span>
-      <span>Scikit-learn</span><span>TensorFlow</span><span>Keras</span><span>PyTorch</span>
+<section id="haqqinda">
+  <div class="container about-grid reveal">
+    <div>
+      <p class="eyebrow">Haqqımda</p>
+      <h2>Akademik baza, praktiki təcrübə</h2>
+      <p>Data Science sahəsində güclü akademik və praktiki bazam var. QSS Analytics-də Data Science İntern kimi Python, R və SPSS ilə statistik modelləşdirmə və proqnozlaşdırma apardım, xam məlumatları təmizlədim və modellərin performansını artırmaq üçün xüsusiyyətlər hazırladım.</p>
+      <p>Magistr tezisimdə dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi üzərində işlədim. TensorFlow, Keras və PyTorch üzrə bilik toplamaq üçün DeepLearning.AI kurslarını tamamladım.</p>
     </div>
-  </section>
+    <div class="info-card">
+      <h3>Məlumat</h3>
+      <ul>
+        <li><strong>Məkan:</strong> Yasamal, Bakı</li>
+        <li><strong>Dillər:</strong> Azərbaycanca, Türkcə (C1), İngiliscə (B1)</li>
+        <li><strong>Maraqlar:</strong> Dərin öyrənmə, proqnozlaşdırma, statistik analiz</li>
+        <li><strong>Açıq olduğum sahə:</strong> Data Science və ML rolları</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Layihələr</h2>
-    <h3>Magistr tezisi: Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</h3>
-    <p class="meta">Baku State University · 2023</p>
-    <p>Buraya layihənin qısa təsvirini, istifadə olunan dataseti, modelləri və əldə edilən nəticəni yaz.</p>
-    <div class="tags"><span>Python</span><span>Deep Learning</span><span>TensorFlow</span></div>
-  </section>
+<section id="bacariqlar" style="background: var(--surface);">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Bacarıqlar</p>
+      <h2>Texniki alətlər və metodlar</h2>
+      <p class="section-intro">Gündəlik işdə istifadə etdiyim proqramlaşdırma dilləri, kitabxanalar və analitik yanaşmalar.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-box">
+        <h3>Proqramlaşdırma və verilənlər</h3>
+        <span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">SPSS</span>
+      </div>
+      <div class="skill-box">
+        <h3>Maşın və dərin öyrənmə</h3>
+        <span class="chip">Machine Learning</span><span class="chip">Deep Learning</span>
+        <span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span>
+        <span class="chip">Keras</span><span class="chip">PyTorch</span>
+      </div>
+      <div class="skill-box">
+        <h3>Analitika</h3>
+        <span class="chip">Statistical Modeling</span><span class="chip">Data Analysis</span>
+        <span class="chip">Feature Engineering</span><span class="chip">Predictive Forecasting</span>
+      </div>
+      <div class="skill-box">
+        <h3>Şəxsi keyfiyyətlər</h3>
+        <span class="chip">Problem-Solving</span><span class="chip">Analytical Thinking</span>
+        <span class="chip">Team Collaboration</span><span class="chip">Adaptability</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Təcrübə</h2>
-    <h3>Engineer Instructor · Military Administration Institute</h3>
-    <p class="meta">Mart 2025 – İyul 2026</p>
-    <ul>
-      <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
-      <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və təmin etdi.</li>
-      <li>Məlumat ehtiyatlarının təhlükəsizliyi üçün backup proseslərini idarə etdi.</li>
-    </ul>
+<section id="layiheler">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Layihələr</p>
+      <h2>Seçilmiş işlər</h2>
+      <p class="section-intro">Akademik və praktiki işlərimdən seçmələr.</p>
+    </div>
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <p class="tag">Magistr tezisi · Baku State University</p>
+        <h3>Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</h3>
+        <p>Qısa təsvir burada olacaq: istifadə olunan məlumat, modelin strukturu və əldə edilən nəticə.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Deep Learning</span><span class="chip">TensorFlow</span>
+        </div>
+        <a class="link" href="#">Ətraflı →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h3>Data Science Intern · QSS Analytics</h3>
-    <p class="meta">Avqust 2022 – Noyabr 2022</p>
-    <ul>
-      <li>Python, R və SPSS ilə məlumat analizi, statistik modelləşdirmə və proqnozlaşdırma apardı.</li>
-      <li>Xam məlumatları təmizlədi və modelin performansını artırmaq üçün xüsusiyyətlər (features) hazırladı.</li>
-      <li>R və SPSS üzrə kurs iştirakçılarına mentorluq etdi.</li>
-    </ul>
-  </section>
+<section id="teçrube" style="background: var(--surface);">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Təcrübə</p>
+      <h2>İş təcrübəsi</h2>
+      <p class="section-intro">Data Science və texniki infrastruktur sahəsində işlədiyim yerlər.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <p class="date">Mart 2025 – İyul 2026</p>
+        <h3>Engineer Instructor</h3>
+        <p class="org">Military Administration Institute</p>
+        <ul>
+          <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
+          <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və sistemin fasiləsiz işləməsini təmin etdi.</li>
+          <li>Komanda üzvləri üçün məlumat ehtiyatlarının bütövlüyünü qorumaq məqsədilə backup proseslərini idarə etdi.</li>
+          <li>Çoxbölməli simulyasiya təlimlərini koordinasiya edən avtomatlaşdırılmış idarəetmə və kommunikasiya sistemlərinə nəzarət etdi.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <p class="date">Avqust 2022 – Noyabr 2022</p>
+        <h3>Data Science Intern</h3>
+        <p class="org">QSS Analytics</p>
+        <ul>
+          <li>Python, R və SPSS ilə məlumat analizi, statistik modelləşdirmə və proqnozlaşdırma apardı.</li>
+          <li>Xam məlumatları təmizlədi və modelin performansını artırmaq üçün xüsusiyyətlər hazırladı.</li>
+          <li>R və SPSS üzrə kurs iştirakçılarına praktiki tapşırıqlarda mentorluq etdi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Təhsil</h2>
-    <h3>Baku State University · Magistr, Computer Science</h3>
-    <p class="meta">Sentyabr 2021 – Fevral 2023</p>
-    <h3>Baku Engineering University · Bakalavr, Information Technology</h3>
-    <p class="meta">Sentyabr 2017 – İyul 2021</p>
-  </section>
+<section id="tehsil">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Təhsil və sertifikatlar</p>
+      <h2>Akademik yol</h2>
+    </div>
+    <div class="two-col reveal" style="margin-top: 30px;">
+      <div>
+        <div class="edu-item">
+          <h3>Baku State University · Magistr, Computer Science</h3>
+          <p>Sentyabr 2021 – Fevral 2023</p>
+          <p>Magistr tezisi: Dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi</p>
+        </div>
+        <div class="edu-item">
+          <h3>Baku Engineering University · Bakalavr, Information Technology</h3>
+          <p>Sentyabr 2017 – İyul 2021</p>
+        </div>
+      </div>
+      <div>
+        <div class="cert-item">
+          <h3>Python: Data Science and Machine Learning</h3>
+          <p>Udemy</p>
+        </div>
+        <div class="cert-item">
+          <h3>Introduction to TensorFlow for AI, Machine Learning and Deep Learning</h3>
+          <p>DeepLearning.AI</p>
+        </div>
+        <div class="cert-item">
+          <h3>Convolutional Neural Networks in TensorFlow</h3>
+          <p>DeepLearning.AI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Sertifikatlar</h2>
-    <ul>
-      <li>Python: Data Science and Machine Learning, Udemy</li>
-      <li><a href="#">DeepLearning.AI: Introduction to TensorFlow for AI, Machine Learning and Deep Learning</a></li>
-      <li><a href="#">DeepLearning.AI: Convolutional Neural Networks in TensorFlow</a></li>
-    </ul>
-  </section>
+<section style="padding-top: 0;">
+  <div class="container reveal">
+    <p class="eyebrow">Dillər</p>
+    <div class="languages" style="margin-top: 16px;">
+      <div class="lang"><strong>Azərbaycanca</strong><span>Ana dili</span></div>
+      <div class="lang"><strong>Türkcə</strong><span>Peşəkar səviyyə (C1)</span></div>
+      <div class="lang"><strong>İngiliscə</strong><span>Orta səviyyə (B1)</span></div>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Dillər</h2>
-    <ul>
-      <li>Azərbaycanca: Ana dili</li>
-      <li>Türkcə: C1</li>
-      <li>İngiliscə: B1</li>
-    </ul>
-  </section>
+<section id="elaqe" style="background: var(--surface);">
+  <div class="container contact reveal">
+    <p class="eyebrow">Əlaqə</p>
+    <h2>Birlikdə işləyək</h2>
+    <p class="lead">Data Science və ML rolları, layihə əməkdaşlığı və ya sadəcə söhbət üçün yazın.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:s.allahverdiyev.ds@gmail.com">E-poçt göndər</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/aseyfullah" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Seyfullah12dr" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Əlaqə</h2>
-    <p>
-      <a href="mailto:s.allahverdiyev.ds@gmail.com">E-poçt</a> ·
-      <a href="https://linkedin.com/in/aseyfullah">LinkedIn</a> ·
-      <a href="https://github.com/Seyfullah12dr">GitHub</a>
-    </p>
-  </section>
+<footer>
+  © 2026 Seyfullah Allahverdiyev · Bakı, Azərbaycan
+</footer>
 
-</main>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-<footer>© 2026 Seyfullah Allahverdiyev</footer>
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
