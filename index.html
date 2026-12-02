@@ -4,162 +4,231 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Seyfullah Allahverdiyev - Data Scientist. Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#05080f">
   <title>Seyfullah Allahverdiyev | Data Scientist</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --surface: #111b2e;
-      --surface-2: #17233a;
-      --text: #e6edf7;
-      --muted: #97a6bf;
+      --bg: #05080f;
+      --bg-soft: #0a1019;
+      --surface: #0f1726;
+      --surface-2: #142036;
+      --text: #e8eef8;
+      --muted: #9aa8be;
       --accent: #4f8cff;
       --accent-2: #22d3ee;
       --border: rgba(255,255,255,0.08);
-      --radius: 14px;
+      --radius: 16px;
+      --ease: cubic-bezier(.2,.7,.2,1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      font-family: "Segoe UI", system-ui, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.65;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent-2); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
-    section { padding: 90px 20px; }
-    .container { max-width: 1040px; margin: 0 auto; }
-    h1, h2, h3 { line-height: 1.25; }
-    h2 { font-size: clamp(1.7em, 3.5vw, 2.2em); margin-bottom: 8px; }
+    a { color: var(--accent-2); text-decoration: none; transition: color .2s; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 10px; background: var(--accent); color: #fff;
+      padding: 8px 14px; border-radius: 8px; z-index: 200;
+    }
+    .skip-link:focus { left: 10px; }
+
+    section { padding: 110px 20px; position: relative; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    h1, h2, h3 { line-height: 1.2; font-weight: 700; }
+    h2 { font-size: clamp(1.8em, 3.6vw, 2.5em); letter-spacing: -0.01em; }
     .eyebrow {
-      color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.15em;
-      font-size: 0.78em; font-weight: 600; margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.18em;
+      font-size: 0.74em; font-weight: 600; margin-bottom: 14px;
     }
-    .section-intro { color: var(--muted); margin-bottom: 40px; max-width: 640px; }
-    .alt { background: var(--surface); }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent-2); }
+    .eyebrow .num { color: var(--muted); }
+    .section-intro { color: var(--muted); margin: 14px 0 48px; max-width: 640px; font-size: 1.05em; }
+    .alt { background: var(--bg-soft); }
 
     /* Naviqasiya */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(0,0,0,0.92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: background .3s, border-color .3s;
     }
+    nav.scrolled { background: rgba(0,0,0,0.92); border-color: var(--border); }
     nav .container {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 24px; padding: 16px 24px; flex-wrap: wrap;
-      max-width: none; width: 100%; padding-left: 48px; padding-right: 48px; margin: 0;
+      gap: 24px; padding: 18px 48px; flex-wrap: wrap;
+      max-width: none; width: 100%; margin: 0;
     }
     .logo {
-      color: #fff; text-decoration: none; font-size: 1.35em;
-      font-weight: 600; letter-spacing: 0.02em; line-height: 1.1;
-      margin-left: 0; 
+      color: #fff; font-size: 1.3em; font-weight: 600; letter-spacing: 0.02em; line-height: 1.1;
     }
-    .logo:hover { text-decoration: none; }
+    .logo:hover { color: #fff; }
     .logo small {
       display: block; font-size: 0.5em; font-weight: 400; color: var(--muted);
-      letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px;
+      letter-spacing: 0.22em; text-transform: uppercase; margin-top: 4px;
     }
-    .nav-links { display: flex; gap: 26px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 28px; flex-wrap: wrap; }
     .nav-links a {
       color: #cfd6e4; font-size: 0.72em; font-weight: 500;
-      letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
-      margin-right: 0;
+      letter-spacing: 0.18em; text-transform: uppercase; position: relative; padding: 4px 0;
     }
-    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; height: 1px; width: 0;
+      background: var(--accent-2); transition: width .3s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
     /* Hero */
     .hero {
-      min-height: 100vh; display: flex; align-items: center; padding-top: 90px;
+      min-height: 100vh; display: flex; align-items: center; padding: 140px 20px 90px;
       background:
-        radial-gradient(circle at 15% 20%, rgba(79,140,255,0.18), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(34,211,238,0.14), transparent 40%),
+        radial-gradient(circle at 12% 18%, rgba(79,140,255,0.2), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(34,211,238,0.14), transparent 42%),
         var(--bg);
+      overflow: hidden;
     }
-    .hero h1 { font-size: clamp(2.6em, 6vw, 4.2em); margin-bottom: 14px; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .hero .container { position: relative; }
+    .hero h1 { font-size: clamp(2.8em, 6.5vw, 4.6em); letter-spacing: -0.02em; margin-bottom: 12px; }
     .hero .role {
-      font-size: clamp(1.15em, 2.5vw, 1.6em); font-weight: 600; margin-bottom: 20px;
+      font-size: clamp(1.15em, 2.5vw, 1.6em); font-weight: 600; margin-bottom: 22px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero .lead { color: var(--muted); max-width: 620px; font-size: 1.08em; margin-bottom: 32px; }
+    .hero .lead { color: var(--muted); max-width: 620px; font-size: 1.1em; margin-bottom: 36px; }
     .btn {
-      display: inline-block; padding: 12px 24px; border-radius: 10px;
-      font-weight: 600; margin: 0 10px 10px 0; transition: opacity .2s, transform .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 12px; font-weight: 600; font-size: 0.95em;
+      margin: 0 10px 12px 0; transition: transform .2s var(--ease), background .2s, border-color .2s;
     }
-    .btn:hover { text-decoration: none; transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-    .hero-stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+    .btn:hover { color: inherit; transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 30px -10px rgba(79,140,255,0.6); }
+    .btn-primary:hover { color: #fff; background: #3b7bf0; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
+    .btn-ghost:hover { border-color: var(--accent-2); color: var(--text); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap;
+      padding-top: 28px; border-top: 1px solid var(--border); max-width: 720px;
+    }
     .hero-stats div { color: var(--muted); font-size: 0.9em; }
-    .hero-stats strong { display: block; color: var(--text); font-size: 1.4em; }
+    .hero-stats strong { display: block; color: var(--text); font-size: 1.35em; font-weight: 700; }
 
     /* Haqqında */
-    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
-    .about-grid p { color: var(--muted); margin-bottom: 14px; }
-    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 1.02em; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
     .info-card h3 { margin-bottom: 14px; font-size: 1.05em; }
-    .info-card li { list-style: none; color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .info-card li { list-style: none; color: var(--muted); padding: 12px 0; border-bottom: 1px solid var(--border); }
     .info-card li:last-child { border-bottom: none; }
-    .info-card li strong { color: var(--text); display: block; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-card li strong {
+      color: var(--accent-2); display: block; font-size: 0.75em;
+      text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 2px;
+    }
 
     /* Bacarıqlar */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
     .skill-box {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px; transition: transform .2s, border-color .2s;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+      transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
     }
-    .skill-box:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .skill-box h3 { margin-bottom: 14px; font-size: 1em; color: var(--accent-2); }
+    .skill-box:hover { transform: translateY(-4px); border-color: rgba(79,140,255,0.5); box-shadow: 0 20px 40px -20px rgba(79,140,255,0.35); }
+    .skill-box h3 { margin-bottom: 16px; font-size: 1em; color: var(--accent-2); }
     .chip {
-      display: inline-block; background: var(--surface); color: var(--text);
-      padding: 5px 12px; border-radius: 20px; margin: 4px 4px 4px 0;
-      font-size: 0.88em; border: 1px solid var(--border);
+      display: inline-block; background: var(--surface-2); color: var(--text);
+      padding: 6px 13px; border-radius: 999px; margin: 4px 5px 4px 0;
+      font-size: 0.86em; border: 1px solid var(--border); transition: border-color .2s, background .2s;
     }
+    .skill-box:hover .chip { border-color: rgba(255,255,255,0.14); }
 
     /* Layihələr */
     .project-card {
+      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 32px; max-width: 640px; transition: transform .2s, border-color .2s;
+      padding: 36px; max-width: 680px; transition: transform .3s var(--ease), border-color .3s;
     }
-    .project-card:hover { transform: translateY(-4px); border-color: var(--accent-2); }
-    .project-card .tag { color: var(--accent-2); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
-    .project-card h3 { font-size: 1.3em; margin-bottom: 12px; }
-    .project-card p { color: var(--muted); margin-bottom: 18px; }
-    .project-card .chips { margin-bottom: 18px; }
-    .project-card .link { font-weight: 600; }
+    .project-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(34,211,238,0.4); }
+    .project-card .tag {
+      color: var(--accent-2); font-size: 0.74em; text-transform: uppercase;
+      letter-spacing: 0.14em; font-weight: 600; margin-bottom: 10px;
+    }
+    .project-card h3 { font-size: 1.35em; margin-bottom: 14px; }
+    .project-card p { color: var(--muted); margin-bottom: 20px; }
+    .project-card .chips { margin-bottom: 22px; }
+    .project-card .link { font-weight: 600; display: inline-flex; gap: 6px; }
 
     /* Təcrübə */
-    .timeline { position: relative; padding-left: 30px; border-left: 2px solid var(--surface-2); }
-    .timeline-item { position: relative; margin-bottom: 44px; }
+    .timeline { position: relative; padding-left: 34px; border-left: 2px solid var(--surface-2); }
+    .timeline-item { position: relative; margin-bottom: 48px; }
     .timeline-item:last-child { margin-bottom: 0; }
     .timeline-item::before {
-      content: ""; position: absolute; left: -38px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 0 4px rgba(79,140,255,0.2);
+      content: ""; position: absolute; left: -43px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 5px rgba(79,140,255,0.15);
     }
-    .timeline-item .date { color: var(--accent-2); font-size: 0.9em; font-weight: 600; }
-    .timeline-item h3 { font-size: 1.25em; margin: 4px 0; }
-    .timeline-item .org { color: var(--muted); margin-bottom: 10px; font-style: italic; }
+    .timeline-item .date {
+      display: inline-block; color: var(--accent-2); font-size: 0.85em; font-weight: 600;
+      background: rgba(34,211,238,0.08); padding: 3px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .timeline-item h3 { font-size: 1.3em; margin: 4px 0; }
+    .timeline-item .org { color: var(--muted); margin-bottom: 12px; font-style: italic; }
     .timeline-item ul { padding-left: 18px; color: var(--muted); }
-    .timeline-item li { margin-bottom: 6px; }
+    .timeline-item li { margin-bottom: 8px; }
 
     /* Təhsil və sertifikatlar */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .col-title { font-size: 0.85em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px; margin-bottom: 16px;
+      border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
+      transition: border-color .3s, transform .3s var(--ease);
     }
-    .card h3 { font-size: 1.05em; margin-bottom: 6px; }
+    .card:hover { border-color: rgba(79,140,255,0.4); transform: translateY(-3px); }
+    .card h3 { font-size: 1.05em; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.95em; }
 
     /* Əlaqə */
     .contact { text-align: center; }
-    .contact .lead { color: var(--muted); margin: 10px auto 30px; max-width: 520px; }
+    .contact .lead { color: var(--muted); margin: 14px auto 36px; max-width: 540px; font-size: 1.05em; }
     .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
-    footer { text-align: center; color: var(--muted); padding: 30px 20px; border-top: 1px solid var(--border); font-size: 0.9em; }
+    footer {
+      text-align: center; color: var(--muted); padding: 32px 20px;
+      border-top: 1px solid var(--border); font-size: 0.9em;
+    }
 
-    /* Animasiya: JS aktivdirsə gizlənir, deyilsə həmişə görünür */
-    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .to-top {
+      position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--border); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1em;
+      opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .3s, transform .3s, border-color .2s; z-index: 90;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    .to-top:hover { border-color: var(--accent-2); color: #fff; }
+
+    /* Animasiya: yalnız JS aktivdirsə gizlənir */
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
     .js .reveal.visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -168,21 +237,27 @@
     }
 
     /* Mobil */
-    @media (max-width: 760px) {
-      section { padding: 70px 18px; }
+    @media (max-width: 860px) {
       .about-grid, .two-col { grid-template-columns: 1fr; }
-      nav .container { flex-direction: column; gap: 12px; padding: 12px 16px; padding-left: 16px; padding-right: 16px; }
-      .nav-links { gap: 14px; justify-content: center; }
-      .nav-links a { font-size: 0.65em; letter-spacing: 0.12em; }
+    }
+    @media (max-width: 760px) {
+      section { padding: 80px 18px; }
+      nav .container { flex-direction: column; gap: 12px; padding: 12px 16px; }
+      .nav-links { gap: 14px 18px; justify-content: center; }
+      .nav-links a { font-size: 0.66em; letter-spacing: 0.12em; }
+      .hero { padding-top: 170px; }
       .hero-stats { gap: 22px; }
       .timeline { padding-left: 22px; }
-      .timeline-item::before { left: -30px; }
+      .timeline-item::before { left: -31px; }
+      .project-card, .info-card { padding: 26px; }
     }
   </style>
 </head>
 <body>
 
-<nav>
+<a class="skip-link" href="#haqqinda">Məzmuna keç</a>
+
+<nav id="topnav" aria-label="Əsas naviqasiya">
   <div class="container">
     <a class="logo" href="#top">Seyfullah<small>Data Scientist</small></a>
     <div class="nav-links">
@@ -216,26 +291,26 @@
 <section id="haqqinda">
   <div class="container about-grid reveal">
     <div>
-      <p class="eyebrow">Haqqımda</p>
+      <p class="eyebrow"><span class="num">01</span> Haqqımda</p>
       <h2>Akademik baza, praktiki təcrübə</h2>
-      <p>QSS Analytics-də Data Science İntern kimi Python, R və SPSS ilə statistik modelləşdirmə və proqnozlaşdırma apardım. Xam məlumatları təmizlədim və modellərin performansını artırmaq üçün xüsusiyyətlər (features) hazırladım.</p>
+      <p style="margin-top: 18px;">QSS Analytics-də Data Science İntern kimi Python, R və SPSS ilə statistik modelləşdirmə və proqnozlaşdırma apardım. Xam məlumatları təmizlədim və modellərin performansını artırmaq üçün xüsusiyyətlər (features) hazırladım.</p>
       <p>Magistr tezisimdə dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi üzərində işlədim. TensorFlow, Keras və PyTorch üzrə biliyimi DeepLearning.AI və Udemy kursları ilə möhkəmləndirmişəm.</p>
     </div>
-    <div class="info-card">
+    <aside class="info-card">
       <h3>Məlumat</h3>
       <ul>
         <li><strong>Məkan</strong>Bakı, Azərbaycan</li>
         <li><strong>Təhsil</strong>MSc Computer Science, BSc Information Technology</li>
         <li><strong>Dillər</strong>Azərbaycanca (ana dili), Türkcə (C1), İngiliscə (B1)</li>
       </ul>
-    </div>
+    </aside>
   </div>
 </section>
 
 <section id="bacariqlar" class="alt">
   <div class="container">
     <div class="reveal">
-      <p class="eyebrow">Bacarıqlar</p>
+      <p class="eyebrow"><span class="num">02</span> Bacarıqlar</p>
       <h2>Texniki alətlər və metodlar</h2>
       <p class="section-intro">İşimdə istifadə etdiyim proqramlaşdırma dilləri, kitabxanalar və analitik yanaşmalar.</p>
     </div>
@@ -267,7 +342,7 @@
 <section id="layiheler">
   <div class="container">
     <div class="reveal">
-      <p class="eyebrow">Layihələr</p>
+      <p class="eyebrow"><span class="num">03</span> Layihələr</p>
       <h2>Seçilmiş işlər</h2>
       <p class="section-intro">Akademik işlərimdən seçmə.</p>
     </div>
@@ -288,13 +363,13 @@
 <section id="tecrube" class="alt">
   <div class="container">
     <div class="reveal">
-      <p class="eyebrow">Təcrübə</p>
+      <p class="eyebrow"><span class="num">04</span> Təcrübə</p>
       <h2>İş təcrübəsi</h2>
       <p class="section-intro">Data Science və texniki infrastruktur sahəsində işlədiyim yerlər.</p>
     </div>
     <div class="timeline reveal">
       <div class="timeline-item">
-        <p class="date">Mart 2025 – İyul 2026</p>
+        <span class="date">Mart 2025 – İyul 2026</span>
         <h3>Engineer Instructor</h3>
         <p class="org">Military Administration Institute</p>
         <ul>
@@ -305,7 +380,7 @@
         </ul>
       </div>
       <div class="timeline-item">
-        <p class="date">Avqust 2022 – Noyabr 2022</p>
+        <span class="date">Avqust 2022 – Noyabr 2022</span>
         <h3>Data Science Intern</h3>
         <p class="org">QSS Analytics</p>
         <ul>
@@ -321,11 +396,12 @@
 <section id="tehsil">
   <div class="container">
     <div class="reveal">
-      <p class="eyebrow">Təhsil və sertifikatlar</p>
+      <p class="eyebrow"><span class="num">05</span> Təhsil və sertifikatlar</p>
       <h2>Akademik yol</h2>
     </div>
-    <div class="two-col reveal" style="margin-top: 30px;">
+    <div class="two-col reveal" style="margin-top: 40px;">
       <div>
+        <p class="col-title">Təhsil</p>
         <div class="card">
           <h3>Baku State University · Magistr, Computer Science</h3>
           <p>Sentyabr 2021 – Fevral 2023</p>
@@ -337,6 +413,7 @@
         </div>
       </div>
       <div>
+        <p class="col-title">Sertifikatlar</p>
         <div class="card">
           <h3>Python: Data Science and Machine Learning</h3>
           <p>Udemy</p>
@@ -356,7 +433,7 @@
 
 <section id="elaqe" class="alt">
   <div class="container contact reveal">
-    <p class="eyebrow">Əlaqə</p>
+    <p class="eyebrow"><span class="num">06</span> Əlaqə</p>
     <h2>Birlikdə işləyək</h2>
     <p class="lead">Data Science və ML rolları, layihə əməkdaşlığı və ya sadəcə söhbət üçün yazın.</p>
     <div class="contact-links">
@@ -371,17 +448,41 @@
   © 2026 Seyfullah Allahverdiyev · Bakı, Azərbaycan
 </footer>
 
+<a class="to-top" id="toTop" href="#top" aria-label="Yuxarı qayıt">↑</a>
+
 <script>
   document.documentElement.classList.add('js');
-  const observer = new IntersectionObserver((entries) => {
+
+  // Reveal animasiyası
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Naviqasiya: scroll zamanı fon və aktiv link
+  const nav = document.getElementById('topnav');
+  const toTop = document.getElementById('toTop');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+
+  function onScroll() {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 600);
+
+    let current = -1;
+    sections.forEach((sec, i) => {
+      if (sec && sec.getBoundingClientRect().top <= 140) current = i;
+    });
+    navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 </script>
 
 </body>
