@@ -174,61 +174,33 @@
     .marquee-track span:nth-child(3n) { color: rgba(34,211,238,0.45); }
     @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* Haqqında */
-    .about-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-    .about-text p { color: var(--muted); font-size: 1.05em; margin-bottom: 18px; }
-    .about-text p.lead-p { color: var(--text); font-size: 1.2em; }
+    /* Glass kartlar */
     .glass {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       backdrop-filter: blur(14px); padding: 32px;
       transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
     }
     .glass:hover { border-color: rgba(139,92,246,.45); box-shadow: 0 30px 60px -30px rgba(139,92,246,.45); }
-    .info-list { display: grid; gap: 20px; }
+
+    /* 01 Haqqımda */
+    .about-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+    .about-text p { color: var(--muted); font-size: 1.05em; margin-bottom: 18px; }
+    .about-text p.lead-p { color: var(--text); font-size: 1.2em; }
     .info-item strong { display: block; font-size: .72em; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
-    .info-divider { height: 1px; background: var(--border); }
+    .info-item span { color: var(--text); }
+    .info-divider { height: 1px; background: var(--border); margin: 20px 0; }
 
-    /* Bacarıqlar */
-    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
-    .bento .glass { grid-column: span 2; }
-    .bento .glass.wide { grid-column: span 4; }
-    .bento h3 { font-size: 1.22em; margin-bottom: 18px; }
-    .bento .icon {
-      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
-      background: var(--grad); color: #050811; font-weight: 800; font-size: .9em;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      padding: 8px 14px; border-radius: 999px; font-size: .9em; background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border); transition: transform .3s var(--ease), border-color .3s, background .3s;
-    }
-    .chip:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(34,211,238,0.08); }
+    /* 02 Təhsil və dil */
+    .edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; margin-top: 56px; }
+    .edu-card h3 { font-size: 1.22em; margin: 14px 0 8px; }
+    .edu-card p { color: var(--muted); }
+    .edu-card .tag { font-size: .72em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+    .langs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 22px; }
+    .lang { padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+    .lang strong { display: block; font-size: 1.05em; margin-bottom: 2px; }
+    .lang span { color: var(--muted); font-size: .9em; }
 
-    /* Layihələr */
-    .feature {
-      position: relative; overflow: hidden; border-radius: 28px; padding: clamp(32px, 5vw, 56px);
-      background: linear-gradient(145deg, rgba(139,92,246,0.14), rgba(34,211,238,0.06) 60%, rgba(255,255,255,0.02));
-      border: 1px solid var(--border); margin-top: 56px;
-    }
-    .feature::before {
-      content: ""; position: absolute; top: -120px; right: -120px; width: 380px; height: 380px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(244,114,182,0.3), transparent 65%); filter: blur(10px);
-    }
-    .feature .badge {
-      display: inline-block; font-size: .74em; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
-      padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--amber); margin-bottom: 22px;
-    }
-    .feature h3 { font-size: clamp(1.7em, 3.4vw, 2.5em); max-width: 780px; margin-bottom: 18px; position: relative; }
-    .feature p.desc { color: var(--muted); max-width: 720px; font-size: 1.05em; margin-bottom: 30px; position: relative; }
-    .feature .chips { position: relative; margin-bottom: 34px; }
-    .link-arrow { position: relative; display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--cyan); }
-    .link-arrow:hover { color: #fff; }
-    .project-note {
-      margin-top: 24px; color: var(--muted); font-size: .92em; padding: 18px 22px; border-radius: 16px;
-      border: 1px dashed rgba(255,255,255,0.14); background: rgba(255,255,255,0.02);
-    }
-
-    /* Təcrübə */
+    /* 03 Təcrübə */
     .timeline { position: relative; margin-top: 56px; display: grid; gap: 28px; }
     .timeline::before {
       content: ""; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 2px;
@@ -253,29 +225,60 @@
       content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; border-radius: 3px; background: var(--grad);
     }
 
-    /* Təhsil və sertifikatlar */
-    .edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; margin-top: 56px; }
-    .edu-card h3 { font-size: 1.22em; margin: 14px 0 8px; }
-    .edu-card p { color: var(--muted); }
-    .edu-card .tag { font-size: .72em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
-    .cert-list { display: grid; gap: 14px; margin-top: 16px; }
+    /* 04 Bacarıqlar */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
+    .bento .glass { grid-column: span 2; }
+    .bento .glass.wide { grid-column: span 4; }
+    .bento h3 { font-size: 1.22em; margin-bottom: 18px; }
+    .bento .icon {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
+      background: var(--grad); color: #050811; font-weight: 800; font-size: .9em;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; font-size: .9em; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); transition: transform .3s var(--ease), border-color .3s, background .3s;
+    }
+    .chip:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(34,211,238,0.08); }
+
+    /* 05 Layihələr və sertifikatlar */
+    .feature {
+      position: relative; overflow: hidden; border-radius: 28px; padding: clamp(32px, 5vw, 56px);
+      background: linear-gradient(145deg, rgba(139,92,246,0.14), rgba(34,211,238,0.06) 60%, rgba(255,255,255,0.02));
+      border: 1px solid var(--border); margin-top: 56px;
+    }
+    .feature::before {
+      content: ""; position: absolute; top: -120px; right: -120px; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,114,182,0.3), transparent 65%); filter: blur(10px);
+    }
+    .feature .badge {
+      display: inline-block; font-size: .74em; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--amber); margin-bottom: 22px;
+    }
+    .feature h3 { font-size: clamp(1.7em, 3.4vw, 2.5em); max-width: 780px; margin-bottom: 18px; position: relative; }
+    .feature p.desc { color: var(--muted); max-width: 720px; font-size: 1.05em; margin-bottom: 30px; position: relative; }
+    .feature .chips { position: relative; margin-bottom: 34px; }
+    .link-arrow { position: relative; display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--cyan); }
+    .link-arrow:hover { color: #fff; }
+    .project-note {
+      margin-top: 24px; color: var(--muted); font-size: .92em; padding: 18px 22px; border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,0.14); background: rgba(255,255,255,0.02);
+    }
+    .sub-title { font-size: 1.15em; margin: 56px 0 18px; }
+    .cert-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
     .cert {
-      display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 16px;
+      display: flex; gap: 16px; align-items: flex-start; padding: 20px; border-radius: 16px;
       background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: border-color .3s, transform .3s var(--ease);
     }
-    .cert:hover { border-color: var(--amber); transform: translateX(4px); }
+    .cert:hover { border-color: var(--amber); transform: translateY(-3px); }
     .cert-ico {
       flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
       background: rgba(251,191,36,0.12); color: var(--amber); font-weight: 800; font-size: .85em;
     }
     .cert h4 { font-size: 1em; margin-bottom: 2px; }
     .cert p { color: var(--muted); font-size: .9em; }
-    .langs { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
-    .lang { flex: 1 1 200px; padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
-    .lang strong { display: block; font-size: 1.05em; }
-    .lang span { color: var(--muted); font-size: .9em; }
 
-    /* Əlaqə */
+    /* 06 Əlaqə */
     .contact-hero {
       text-align: center; position: relative; overflow: hidden; border-radius: 32px; padding: clamp(48px, 8vw, 96px) 24px;
       background: radial-gradient(circle at 50% 0%, rgba(139,92,246,0.25), transparent 60%), var(--surface);
@@ -312,9 +315,11 @@
     /* Responsive */
     @media (max-width: 1100px) {
       .bento .glass, .bento .glass.wide { grid-column: span 3; }
+      .cert-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
     @media (max-width: 960px) {
       .about-grid, .edu-grid { grid-template-columns: 1fr; }
+      .langs { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       nav { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -325,6 +330,7 @@
       .hero-stats { grid-template-columns: 1fr; margin-top: 48px; }
       .bento { grid-template-columns: 1fr; }
       .bento .glass, .bento .glass.wide { grid-column: span 1; }
+      .cert-list { grid-template-columns: 1fr; }
       .t-item { padding-left: 42px; }
       .timeline::before { left: 8px; }
       .t-item::before { left: -2px; }
@@ -348,10 +354,10 @@
   </a>
   <div class="nav-links">
     <a href="#haqqinda">Haqqında</a>
+    <a href="#tehsil">Təhsil</a>
+    <a href="#tecrube">Təcrübə</a>
     <a href="#bacariqlar">Bacarıqlar</a>
     <a href="#layiheler">Layihələr</a>
-    <a href="#tecrube">Təcrübə</a>
-    <a href="#tehsil">Təhsil</a>
     <a href="#elaqe">Əlaqə</a>
   </div>
 </nav>
@@ -392,6 +398,7 @@
   </div>
 </div>
 
+<!-- 01 HAQQINDA -->
 <section id="haqqinda">
   <div class="wrap about-grid">
     <div class="about-text reveal">
@@ -404,21 +411,86 @@
       </div>
     </div>
     <aside class="glass reveal d2" aria-label="Əsas məlumat">
-      <div class="info-list">
-        <div class="info-item"><strong>Məkan</strong><span>Yasamal, Bakı, Azərbaycan</span></div>
-        <div class="info-divider"></div>
-        <div class="info-item"><strong>Təhsil</strong><span>MSc Computer Science · BSc Information Technology</span></div>
-        <div class="info-divider"></div>
-        <div class="info-item"><strong>Dillər</strong><span>Azərbaycanca (ana dili) · Türkcə (C1) · İngiliscə (B1)</span></div>
-      </div>
+      <div class="info-item"><strong>Məkan</strong><span>Yasamal, Bakı, Azərbaycan</span></div>
+      <div class="info-divider"></div>
+      <div class="info-item"><strong>Təhsil</strong><span>MSc Computer Science · BSc Information Technology</span></div>
+      <div class="info-divider"></div>
+      <div class="info-item"><strong>Dillər</strong><span>Azərbaycanca (ana dili) · Türkcə (C1) · İngiliscə (B1)</span></div>
     </aside>
   </div>
 </section>
 
+<!-- 02 TƏHSİL VƏ DİL -->
+<section id="tehsil" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span class="idx">02</span> Təhsil və dil</p>
+      <h2>Akademik <span class="grad-text">yol</span></h2>
+    </div>
+    <div class="edu-grid">
+      <div class="glass edu-card reveal">
+        <span class="tag">Magistratura</span>
+        <h3>Baku State University · Computer Science</h3>
+        <p>Sentyabr 2021 – Fevral 2023</p>
+        <p style="margin-top: 10px;">Magistr tezisi: Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</p>
+      </div>
+      <div class="glass edu-card reveal d1">
+        <span class="tag">Bakalavr</span>
+        <h3>Baku Engineering University · Information Technology</h3>
+        <p>Sentyabr 2017 – İyul 2021</p>
+      </div>
+    </div>
+    <div class="langs reveal">
+      <div class="lang"><strong>Azərbaycanca</strong><span>Ana dili</span></div>
+      <div class="lang"><strong>Türkcə</strong><span>Peşəkar səviyyə · C1</span></div>
+      <div class="lang"><strong>İngiliscə</strong><span>Orta səviyyə · B1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TƏCRÜBƏ -->
+<section id="tecrube" class="" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span class="idx">03</span> Təcrübə</p>
+      <h2>İş <span class="grad-text">təcrübəsi</span></h2>
+      <p class="sub">Data Science və texniki infrastruktur sahəsində işlədiyim yerlər.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="glass">
+          <span class="t-date">Mart 2025 – İyul 2026</span>
+          <h3>Engineer Instructor</h3>
+          <p class="t-org">Military Administration Institute</p>
+          <ul>
+            <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
+            <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və sistemin fasiləsiz işləməsini təmin etdi.</li>
+            <li>Məlumat ehtiyatlarının bütövlüyü üçün backup proseslərini idarə etdi.</li>
+            <li>Çoxbölməli simulyasiya təlimlərini koordinasiya edən avtomatlaşdırılmış idarəetmə və kommunikasiya sistemlərinə nəzarət etdi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="glass">
+          <span class="t-date">Avqust 2022 – Noyabr 2022</span>
+          <h3>Data Science Intern</h3>
+          <p class="t-org">QSS Analytics</p>
+          <ul>
+            <li>Python, R və SPSS ilə məlumat analizi, statistik modelləşdirmə və proqnozlaşdırma apardı.</li>
+            <li>Xam məlumatları təmizlədi və modelin performansını artırmaq üçün xüsusiyyətlər hazırladı.</li>
+            <li>R və SPSS üzrə kurs iştirakçılarına praktiki tapşırıqlarda mentorluq etdi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 BACARIQLAR -->
 <section id="bacariqlar" style="padding-top: 0;">
   <div class="wrap">
     <div class="reveal">
-      <p class="eyebrow"><span class="idx">02</span> Bacarıqlar</p>
+      <p class="eyebrow"><span class="idx">04</span> Bacarıqlar</p>
       <h2>Texniki alətlər <span class="grad-text">və metodlar</span></h2>
       <p class="sub">İşimdə istifadə etdiyim proqramlaşdırma dilləri, kitabxanalar və analitik yanaşmalar.</p>
     </div>
@@ -457,12 +529,13 @@
   </div>
 </section>
 
+<!-- 05 LAYİHƏLƏR VƏ SERTİFİKATLAR -->
 <section id="layiheler" style="padding-top: 0;">
   <div class="wrap">
     <div class="reveal">
-      <p class="eyebrow"><span class="idx">03</span> Layihələr</p>
+      <p class="eyebrow"><span class="idx">05</span> Layihələr və sertifikatlar</p>
       <h2>Seçilmiş <span class="grad-text">işlər</span></h2>
-      <p class="sub">Akademik işlərimdən seçmə.</p>
+      <p class="sub">Akademik işlərimdən seçmə və aldığım sertifikatlar.</p>
     </div>
     <article class="feature reveal">
       <span class="badge">Magistr tezisi · Baku State University</span>
@@ -474,90 +547,26 @@
       <a class="link-arrow" href="https://github.com/Seyfullah12dr" target="_blank" rel="noopener">GitHub-da bax <span>→</span></a>
     </article>
     <p class="project-note reveal">Portfolio-nu genişləndirmək üçün digər layihələrin (təsvir, dataset, nəticə və GitHub linki) əlavə edilməsi tövsiyə olunur.</p>
-  </div>
-</section>
 
-<section id="tecrube" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow"><span class="idx">04</span> Təcrübə</p>
-      <h2>İş <span class="grad-text">təcrübəsi</span></h2>
-      <p class="sub">Data Science və texniki infrastruktur sahəsində işlədiyim yerlər.</p>
-    </div>
-    <div class="timeline">
-      <div class="t-item reveal">
-        <div class="glass">
-          <span class="t-date">Mart 2025 – İyul 2026</span>
-          <h3>Engineer Instructor</h3>
-          <p class="t-org">Military Administration Institute</p>
-          <ul>
-            <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
-            <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və sistemin fasiləsiz işləməsini təmin etdi.</li>
-            <li>Məlumat ehtiyatlarının bütövlüyü üçün backup proseslərini idarə etdi.</li>
-            <li>Çoxbölməli simulyasiya təlimlərini koordinasiya edən avtomatlaşdırılmış idarəetmə və kommunikasiya sistemlərinə nəzarət etdi.</li>
-          </ul>
-        </div>
+    <h3 class="sub-title reveal">Sertifikatlar</h3>
+    <div class="cert-list reveal">
+      <div class="cert">
+        <div class="cert-ico">Py</div>
+        <div><h4>Python: Data Science and Machine Learning</h4><p>Udemy</p></div>
       </div>
-      <div class="t-item reveal">
-        <div class="glass">
-          <span class="t-date">Avqust 2022 – Noyabr 2022</span>
-          <h3>Data Science Intern</h3>
-          <p class="t-org">QSS Analytics</p>
-          <ul>
-            <li>Python, R və SPSS ilə məlumat analizi, statistik modelləşdirmə və proqnozlaşdırma apardı.</li>
-            <li>Xam məlumatları təmizlədi və modelin performansını artırmaq üçün xüsusiyyətlər hazırladı.</li>
-            <li>R və SPSS üzrə kurs iştirakçılarına praktiki tapşırıqlarda mentorluq etdi.</li>
-          </ul>
-        </div>
+      <div class="cert">
+        <div class="cert-ico">TF</div>
+        <div><h4>Introduction to TensorFlow for AI, Machine Learning and Deep Learning</h4><p>DeepLearning.AI</p></div>
+      </div>
+      <div class="cert">
+        <div class="cert-ico">CNN</div>
+        <div><h4>Convolutional Neural Networks in TensorFlow</h4><p>DeepLearning.AI</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="tehsil" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow"><span class="idx">05</span> Təhsil və sertifikatlar</p>
-      <h2>Akademik <span class="grad-text">yol</span></h2>
-    </div>
-    <div class="edu-grid">
-      <div class="glass edu-card reveal">
-        <span class="tag">Magistratura</span>
-        <h3>Baku State University · Computer Science</h3>
-        <p>Sentyabr 2021 – Fevral 2023</p>
-        <p style="margin-top: 10px;">Magistr tezisi: Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</p>
-      </div>
-      <div class="glass edu-card reveal d1">
-        <span class="tag">Bakalavr</span>
-        <h3>Baku Engineering University · Information Technology</h3>
-        <p>Sentyabr 2017 – İyul 2021</p>
-      </div>
-    </div>
-    <div class="reveal" style="margin-top: 36px;">
-      <h3 style="font-size: 1.15em;">Sertifikatlar</h3>
-      <div class="cert-list">
-        <div class="cert">
-          <div class="cert-ico">Py</div>
-          <div><h4>Python: Data Science and Machine Learning</h4><p>Udemy</p></div>
-        </div>
-        <div class="cert">
-          <div class="cert-ico">TF</div>
-          <div><h4>Introduction to TensorFlow for AI, Machine Learning and Deep Learning</h4><p>DeepLearning.AI</p></div>
-        </div>
-        <div class="cert">
-          <div class="cert-ico">CNN</div>
-          <div><h4>Convolutional Neural Networks in TensorFlow</h4><p>DeepLearning.AI</p></div>
-        </div>
-      </div>
-    </div>
-    <div class="langs reveal">
-      <div class="lang"><strong>Azərbaycanca</strong><span>Ana dili</span></div>
-      <div class="lang"><strong>Türkcə</strong><span>Peşəkar səviyyə · C1</span></div>
-      <div class="lang"><strong>İngiliscə</strong><span>Orta səviyyə · B1</span></div>
-    </div>
-  </div>
-</section>
-
+<!-- 06 ƏLAQƏ -->
 <section id="elaqe" style="padding-top: 0;">
   <div class="wrap">
     <div class="contact-hero reveal">
