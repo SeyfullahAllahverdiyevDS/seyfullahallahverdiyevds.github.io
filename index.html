@@ -1,651 +1,224 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Seyfullah Allahverdiyev - Data Scientist. Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə.">
-  <meta name="theme-color" content="#060912">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101614">
+  <meta name="description" content="Seyfullah Allahverdiyev — Data Scientist. Python, maşın öyrənməsi, statistika və məlumat analitikası üzrə portfolio.">
+  <meta property="og:title" content="Seyfullah Allahverdiyev | Data Scientist">
+  <meta property="og:description" content="Məlumatlardan məna çıxarmaq, modellər qurmaq və real problemləri həll etmək.">
+  <meta property="og:type" content="website">
   <title>Seyfullah Allahverdiyev | Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #060912;
-      --surface: rgba(255,255,255,0.035);
-      --surface-strong: rgba(255,255,255,0.07);
-      --border: rgba(255,255,255,0.09);
-      --text: #eef2fb;
-      --muted: #9aa6bf;
-      --cyan: #22d3ee;
-      --violet: #8b5cf6;
-      --pink: #f472b6;
-      --amber: #fbbf24;
-      --grad: linear-gradient(120deg, #22d3ee 0%, #8b5cf6 55%, #f472b6 100%);
-      --radius: 22px;
-      --ease: cubic-bezier(.2,.7,.2,1);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-      background: var(--bg); color: var(--text);
-      line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
-      background:
-        radial-gradient(900px 600px at 10% -10%, rgba(139,92,246,0.22), transparent 60%),
-        radial-gradient(800px 600px at 110% 20%, rgba(34,211,238,0.14), transparent 60%),
-        radial-gradient(900px 700px at 50% 120%, rgba(244,114,182,0.10), transparent 60%);
-    }
-    body::after {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
-      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-      background-size: 26px 26px;
-    }
-    a { color: inherit; text-decoration: none; transition: color .25s, background .25s, border-color .25s; }
-    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 8px; }
-    ::selection { background: var(--violet); color: #fff; }
-
-    .skip-link {
-      position: absolute; left: -999px; top: 12px; z-index: 300;
-      background: var(--cyan); color: #04111a; padding: 10px 16px; border-radius: 10px; font-weight: 600;
-    }
-    .skip-link:focus { left: 12px; }
-
-    .progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200;
-      background: var(--grad); box-shadow: 0 0 14px rgba(139,92,246,.7);
-    }
-
-    /* Naviqasiya */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 150;
-      padding: 18px clamp(20px, 4vw, 56px);
-      display: flex; align-items: center; justify-content: flex-start; gap: 24px;
-      transition: background .4s, border-color .4s, padding .4s var(--ease);
-      border-bottom: 1px solid transparent;
-    }
-    nav.scrolled {
-      background: rgba(6,9,18,0.8); backdrop-filter: blur(16px) saturate(140%);
-      border-color: var(--border); padding-top: 12px; padding-bottom: 12px;
-    }
-    .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-    .logo-mark {
-      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--grad); color: #050811; font-weight: 800; font-size: .92em;
-      box-shadow: 0 8px 24px -8px rgba(139,92,246,.8);
-    }
-    .logo-text { font-size: 1.2em; font-weight: 800; color: #fff; letter-spacing: .01em; line-height: 1.15; }
-    .logo-text small {
-      display: block; font-size: .5em; font-weight: 400; color: var(--muted);
-      letter-spacing: .22em; text-transform: uppercase; margin-top: 2px;
-    }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; margin-left: clamp(24px, 4vw, 56px); }
-    .nav-links a { font-size: .82em; font-weight: 600; color: var(--muted); padding: 8px 14px; border-radius: 999px; }
-    .nav-links a:hover, .nav-links a.active { color: #fff; background: var(--surface-strong); }
-
-    /* Tam en: məzmun ekranın kənarlarına qədər yayılır */
-    .wrap { width: 100%; max-width: none; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); }
-    section { padding: clamp(90px, 12vw, 150px) 0; position: relative; }
-
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 12px;
-      font-size: .74em; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--cyan);
-      margin-bottom: 18px;
-    }
-    .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--grad); }
-    .eyebrow .idx { color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
-    h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; }
-    h2 { font-size: clamp(2.1em, 5vw, 3.8em); font-weight: 800; }
-    .sub { color: var(--muted); font-size: 1.1em; max-width: 1000px; margin-top: 18px; }
-    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-    /* HERO */
-    .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 150px 0 110px; overflow: hidden; position: relative; }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none;
-      animation: float 14s ease-in-out infinite;
-    }
-    .orb-1 { width: 460px; height: 460px; background: #8b5cf6; top: -80px; left: -120px; }
-    .orb-2 { width: 380px; height: 380px; background: #22d3ee; bottom: -60px; right: -80px; animation-delay: -5s; }
-    .orb-3 { width: 260px; height: 260px; background: #f472b6; top: 35%; left: 55%; animation-delay: -9s; opacity: .33; }
-    @keyframes float {
-      0%, 100% { transform: translate(0,0) scale(1); }
-      50% { transform: translate(30px,-24px) scale(1.06); }
-    }
-    .hero-grid {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-    }
-    .hero .wrap { position: relative; z-index: 1; }
-    .status {
-      display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
-      background: var(--surface-strong); border: 1px solid var(--border); font-size: .85em; color: var(--muted); margin-bottom: 28px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: pulse 2s infinite; }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); }
-      70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
-      100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
-    }
-    .hero h1 { font-size: clamp(3.2em, 9vw, 8em); font-weight: 800; line-height: .98; }
-    .hero h1 .line { display: block; }
-    .role-line {
-      font-size: clamp(1.2em, 2.6vw, 2em); font-weight: 600; margin: 26px 0 16px;
-      display: flex; align-items: center; min-height: 1.4em;
-    }
-    .caret { display: inline-block; width: 3px; height: 1em; background: var(--cyan); margin-left: 6px; animation: blink 1s steps(2) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .hero .lead { color: var(--muted); max-width: 1000px; font-size: 1.15em; margin-bottom: 40px; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 14px;
-      font-weight: 600; font-size: .95em; border: 1px solid transparent;
-      transition: transform .3s var(--ease), box-shadow .3s, background .3s, border-color .3s, color .3s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary { background: var(--grad); color: #050811; box-shadow: 0 16px 40px -14px rgba(139,92,246,.75); }
-    .btn-primary:hover { color: #050811; box-shadow: 0 22px 50px -14px rgba(139,92,246,.9); }
-    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); backdrop-filter: blur(8px); }
-    .btn-ghost:hover { border-color: var(--cyan); color: #fff; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn .arrow { transition: transform .3s var(--ease); }
-    .btn:hover .arrow { transform: translateX(4px); }
-
-    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 64px; }
-    .stat { padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(10px); }
-    .stat strong { display: block; font-size: 1.3em; font-weight: 800; margin-bottom: 4px; }
-    .stat span { color: var(--muted); font-size: .92em; }
-    .scroll-hint {
-      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: .72em;
-      letter-spacing: .2em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .scroll-hint::after {
-      content: ""; width: 1px; height: 40px; background: linear-gradient(var(--cyan), transparent);
-      animation: drop 2s infinite;
-    }
-    @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-
-    /* Marquee */
-    .marquee { padding: 22px 0; border-block: 1px solid var(--border); background: rgba(255,255,255,0.02); overflow: hidden; }
-    .marquee-track { display: flex; gap: 56px; width: max-content; animation: scroll 36s linear infinite; }
-    .marquee-track span {
-      font-size: clamp(1.1em, 2.2vw, 1.6em); font-weight: 700; color: rgba(238,242,251,0.26); white-space: nowrap;
-    }
-    .marquee-track span:nth-child(3n) { color: rgba(34,211,238,0.45); }
-    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    /* Glass kartlar */
-    .glass {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      backdrop-filter: blur(14px); padding: 34px;
-      transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
-    }
-    .glass:hover { border-color: rgba(139,92,246,.45); box-shadow: 0 30px 60px -30px rgba(139,92,246,.45); }
-
-    /* 01 Haqqımda */
-    .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
-    .about-text p { color: var(--muted); font-size: 1.07em; margin-bottom: 18px; }
-    .about-text p.lead-p { color: var(--text); font-size: 1.25em; }
-    .info-item strong { display: block; font-size: .72em; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
-    .info-item span { color: var(--text); }
-    .info-divider { height: 1px; background: var(--border); margin: 20px 0; }
-
-    /* 02 Təhsil və dil */
-    .edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; margin-top: 56px; }
-    .edu-card h3 { font-size: 1.3em; margin: 14px 0 8px; }
-    .edu-card p { color: var(--muted); }
-    .edu-card .tag { font-size: .72em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
-    .langs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 22px; }
-    .lang { padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
-    .lang strong { display: block; font-size: 1.1em; margin-bottom: 2px; }
-    .lang span { color: var(--muted); font-size: .92em; }
-
-    /* 03 Təcrübə */
-    .timeline { position: relative; margin-top: 56px; display: grid; gap: 28px; }
-    .timeline::before {
-      content: ""; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 2px;
-      background: linear-gradient(var(--cyan), var(--violet), transparent);
-    }
-    .t-item { position: relative; padding-left: 52px; }
-    .t-item::before {
-      content: ""; position: absolute; left: 4px; top: 30px; width: 22px; height: 22px; border-radius: 50%;
-      background: var(--bg); border: 3px solid var(--violet);
-      box-shadow: 0 0 0 6px rgba(139,92,246,0.15), 0 0 24px rgba(139,92,246,0.5);
-    }
-    .t-item .glass { padding: 34px; }
-    .t-date {
-      display: inline-block; font-size: .8em; font-weight: 700; letter-spacing: .08em; color: var(--cyan);
-      background: rgba(34,211,238,0.1); padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
-    }
-    .t-item h3 { font-size: 1.5em; margin-bottom: 4px; }
-    .t-org { color: var(--muted); font-style: italic; margin-bottom: 18px; }
-    .t-item ul { list-style: none; display: grid; gap: 12px; }
-    .t-item li { color: var(--muted); padding-left: 22px; position: relative; }
-    .t-item li::before {
-      content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; border-radius: 3px; background: var(--grad);
-    }
-
-    /* 04 Bacarıqlar */
-    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
-    .bento .glass { grid-column: span 2; }
-    .bento .glass.wide { grid-column: span 4; }
-    .bento h3 { font-size: 1.25em; margin-bottom: 18px; }
-    .bento .icon {
-      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
-      background: var(--grad); color: #050811; font-weight: 800; font-size: .9em;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      padding: 8px 14px; border-radius: 999px; font-size: .9em; background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border); transition: transform .3s var(--ease), border-color .3s, background .3s;
-    }
-    .chip:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(34,211,238,0.08); }
-
-    /* 05 Layihələr və sertifikatlar */
-    .feature {
-      position: relative; overflow: hidden; border-radius: 28px; padding: clamp(36px, 5vw, 64px);
-      background: linear-gradient(145deg, rgba(139,92,246,0.14), rgba(34,211,238,0.06) 60%, rgba(255,255,255,0.02));
-      border: 1px solid var(--border); margin-top: 56px;
-    }
-    .feature::before {
-      content: ""; position: absolute; top: -120px; right: -120px; width: 420px; height: 420px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(244,114,182,0.3), transparent 65%); filter: blur(10px);
-    }
-    .feature .badge {
-      display: inline-block; font-size: .74em; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
-      padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--amber); margin-bottom: 22px;
-    }
-    .feature h3 { font-size: clamp(1.8em, 3.4vw, 2.7em); margin-bottom: 18px; position: relative; }
-    .feature p.desc { color: var(--muted); font-size: 1.1em; margin-bottom: 30px; position: relative; }
-    .feature .chips { position: relative; margin-bottom: 34px; }
-    .link-arrow { position: relative; display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--cyan); }
-    .link-arrow:hover { color: #fff; }
-    .project-note {
-      margin-top: 24px; color: var(--muted); font-size: .95em; padding: 18px 24px; border-radius: 16px;
-      border: 1px dashed rgba(255,255,255,0.14); background: rgba(255,255,255,0.02);
-    }
-    .sub-title { font-size: 1.25em; margin: 60px 0 18px; }
-    .cert-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-    .cert {
-      display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: 16px;
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: border-color .3s, transform .3s var(--ease);
-    }
-    .cert:hover { border-color: var(--amber); transform: translateY(-3px); }
-    .cert-ico {
-      flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-      background: rgba(251,191,36,0.12); color: var(--amber); font-weight: 800; font-size: .85em;
-    }
-    .cert h4 { font-size: 1.02em; margin-bottom: 2px; }
-    .cert p { color: var(--muted); font-size: .92em; }
-
-    /* 06 Əlaqə */
-    .contact-hero {
-      text-align: center; position: relative; overflow: hidden; border-radius: 32px; padding: clamp(56px, 8vw, 110px) 24px;
-      background: radial-gradient(circle at 50% 0%, rgba(139,92,246,0.25), transparent 60%), var(--surface);
-      border: 1px solid var(--border);
-    }
-    .contact-hero h2 { margin: 0 auto; }
-    .contact-hero .sub { margin: 18px auto 40px; max-width: 760px; }
-    .contact-hero .btn-row { justify-content: center; }
-    .contact-meta { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 40px; color: var(--muted); font-size: .95em; }
-
-    footer { padding: 40px 0 50px; border-top: 1px solid var(--border); color: var(--muted); font-size: .92em; }
-    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-    .to-top {
-      position: fixed; right: 24px; bottom: 24px; width: 52px; height: 52px; border-radius: 16px; z-index: 140;
-      display: grid; place-items: center; background: var(--grad); color: #050811; font-size: 1.2em; font-weight: 800;
-      opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s, transform .35s var(--ease);
-      box-shadow: 0 14px 30px -10px rgba(139,92,246,.8);
-    }
-    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-    .to-top:hover { color: #050811; transform: translateY(-3px); }
-
-    /* Reveal: yalnız JS aktivdirsə gizlənir */
-    .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-    .js .reveal.visible { opacity: 1; transform: none; }
-    .js .reveal.d1 { transition-delay: .1s; }
-    .js .reveal.d2 { transition-delay: .2s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .reveal { opacity: 1; transform: none; }
-    }
-
-    /* Responsive */
-    @media (max-width: 1100px) {
-      .bento .glass, .bento .glass.wide { grid-column: span 3; }
-      .cert-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    }
-    @media (max-width: 960px) {
-      .about-grid, .edu-grid { grid-template-columns: 1fr; }
-      .langs { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      nav { flex-direction: column; align-items: stretch; gap: 12px; }
-      .nav-links { margin-left: 0; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 4px; scrollbar-width: none; }
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { white-space: nowrap; padding: 7px 12px; }
-      .hero { padding-top: 210px; }
-      .hero-stats { grid-template-columns: 1fr; margin-top: 48px; }
-      .bento { grid-template-columns: 1fr; }
-      .bento .glass, .bento .glass.wide { grid-column: span 1; }
-      .cert-list { grid-template-columns: 1fr; }
-      .t-item { padding-left: 42px; }
-      .timeline::before { left: 8px; }
-      .t-item::before { left: -2px; }
-      .scroll-hint { display: none; }
-      .to-top { right: 16px; bottom: 16px; }
-    }
-    @media (max-width: 420px) {
-      .logo-text small { display: none; }
-    }
+    :root{color-scheme:dark;--bg:#101614;--panel:#171f1c;--panel2:#1d2823;--text:#edf2ec;--muted:#a3b0a7;--line:#2a3730;--accent:#b8f36b;--accent2:#6ee7b7;--mono:"DM Mono",monospace;--sans:"Manrope",Arial,sans-serif;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.grain{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+    .topbar{position:sticky;top:0;z-index:8;background:rgba(16,22,20,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.04em;font-size:17px}.brand span{color:var(--accent)}.navlinks{display:flex;gap:30px;align-items:center;font-size:12px;color:var(--muted)}.navlinks a:hover{color:var(--accent)}.nav-cta,.button{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);padding:10px 15px;border-radius:7px;font-size:12px;font-weight:700;transition:.2s}.nav-cta:hover,.button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}.menu-btn{display:none;border:1px solid var(--line);background:none;color:var(--text);border-radius:6px;padding:8px 11px}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:44px;padding:80px 0 90px;position:relative}.hero:before{content:"";position:absolute;width:480px;height:480px;right:2%;top:12%;background:radial-gradient(circle,rgba(184,243,107,.11),transparent 68%);pointer-events:none}.eyebrow{font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:24px;height:1px;background:var(--accent)}h1{font-size:clamp(48px,7vw,82px);line-height:1.01;letter-spacing:-.075em;margin:25px 0 22px;max-width:720px}h1 em{font-style:normal;color:var(--accent)}.hero-copy{color:var(--muted);font-size:16px;max-width:550px;margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.button.primary{background:var(--accent);border-color:var(--accent);color:#13200c}.button.primary:hover{background:#d0ff9a;color:#13200c}.button .arrow{font-size:16px}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.07em}.hero-meta span{display:flex;gap:8px;align-items:center}.dot{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+    .visual{position:relative;max-width:470px;width:100%;justify-self:end}.orbit-card{aspect-ratio:1/1.03;border:1px solid #2a3a30;border-radius:16px;background:linear-gradient(145deg,#1b2821,#121916 70%);position:relative;overflow:hidden;padding:25px;box-shadow:0 25px 90px #0005}.card-top{display:flex;justify-content:space-between;color:var(--muted);font:10px var(--mono);letter-spacing:.08em}.card-top b{color:var(--accent);font-weight:400}.chart{position:absolute;inset:20% 8% 17%;width:84%;height:63%;overflow:visible}.chart-grid{stroke:#314137;stroke-width:1;stroke-dasharray:4 7}.chart-area{fill:url(#fill)}.chart-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #b8f36b77)}.chart-point{fill:#101614;stroke:var(--accent);stroke-width:2}.chart-label{position:absolute;left:25px;bottom:20px;font:10px var(--mono);color:#7f9285}.metric{position:absolute;right:25px;top:25%;padding:12px 14px;background:#141c18;border:1px solid #344438;border-radius:8px;font:10px var(--mono);color:var(--muted)}.metric strong{display:block;color:var(--accent);font-size:16px;font-weight:500}.float-tag{position:absolute;right:-20px;bottom:9%;background:#1e2923;border:1px solid #354238;padding:12px 15px;border-radius:8px;font:10px var(--mono);box-shadow:0 10px 30px #0006}.float-tag b{color:var(--accent);font-weight:400}
+    .ticker{border-block:1px solid var(--line);overflow:hidden;background:#131a17}.ticker-inner{display:flex;justify-content:space-around;gap:28px;padding:17px 0;white-space:nowrap;font:10px var(--mono);letter-spacing:.13em;color:#91a096;text-transform:uppercase}.ticker i{font-style:normal;color:var(--accent);margin-right:12px}
+    section{padding:104px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:42px}.section-num{font:11px var(--mono);color:var(--accent);letter-spacing:.14em;text-transform:uppercase}.section-head h2{font-size:clamp(32px,4.6vw,53px);line-height:1.1;letter-spacing:-.06em;margin:12px 0 0}.section-note{font-size:13px;color:var(--muted);max-width:350px;margin:0}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px}.about-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:29px;position:relative;overflow:hidden}.about-card:after{content:"DS";position:absolute;right:-5px;bottom:-42px;font-size:150px;letter-spacing:-.1em;font-weight:800;color:#ffffff08}.about-card .mono{font:11px var(--mono);color:var(--accent)}.about-card h3{font-size:24px;letter-spacing:-.04em;line-height:1.3;max-width:330px;margin:22px 0}.about-card p,.about-text p{color:var(--muted);font-size:14px}.about-text p:first-child{margin-top:0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.fact{border-top:1px solid var(--line);padding-top:12px}.fact small{display:block;font:9px var(--mono);color:#849288;text-transform:uppercase;letter-spacing:.1em}.fact b{font-size:12px;font-weight:600}.skills{background:#131a17;border-block:1px solid var(--line)}.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.skill-card{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:9px;min-height:140px;transition:.2s}.skill-card:hover{transform:translateY(-3px);border-color:#617448}.skill-icon{color:var(--accent);font:19px var(--mono)}.skill-card h3{font-size:14px;margin:13px 0 4px}.skill-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.tag{padding:7px 10px;border:1px solid var(--line);border-radius:5px;font:10px var(--mono);color:#c3cec5}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden;transition:.2s}.project:hover{transform:translateY(-4px);border-color:#687c50}.project-art{height:190px;background:linear-gradient(145deg,#1c2922,#18201c);position:relative;overflow:hidden;display:grid;place-items:center}.project-art:before,.project-art:after{content:"";position:absolute;border:1px solid #b8f36b24;border-radius:50%;width:260px;height:260px}.project-art:after{width:180px;height:180px}.weather-sun{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#d8ffa9,#a3df5a 45%,#729d43 68%,transparent 70%);box-shadow:0 0 70px #b8f36b55;z-index:1}.weather-line{position:absolute;bottom:45px;left:10%;right:10%;height:65px;border-top:2px solid #b8f36b;border-radius:50%;transform:rotate(-8deg);opacity:.7}.code-art{height:190px;background:#151c18;padding:27px 32px;font:11px/2 var(--mono);color:#8ea095;position:relative}.code-art span{color:var(--accent)}.code-art b{color:#e3bb80;font-weight:400}.code-dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:6px}.project-body{padding:24px}.project-meta{font:9px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.1em}.project h3{font-size:20px;letter-spacing:-.04em;margin:10px 0}.project p{font-size:12px;color:var(--muted);margin:0 0 17px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chips span{font:9px var(--mono);color:#aebbb1;border:1px solid #344038;padding:5px 7px;border-radius:4px}.project-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;color:#829087;font:9px var(--mono)}.project-foot b{color:var(--accent);font-weight:400}
+    .timeline{position:relative;margin-left:8px}.timeline:before{content:"";position:absolute;left:7px;top:10px;bottom:18px;width:1px;background:var(--line)}.entry{display:grid;grid-template-columns:190px 1fr;gap:35px;position:relative;padding:0 0 45px 35px}.entry:before{content:"";position:absolute;left:2px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);z-index:1}.entry-date{font:10px var(--mono);color:var(--accent);padding-top:5px}.entry h3{margin:0;font-size:17px;letter-spacing:-.03em}.entry h4{font-size:12px;color:#bdc8bf;margin:5px 0 12px;font-weight:600}.entry p,.entry li{font-size:12px;color:var(--muted)}.entry p{margin:0}.entry ul{padding-left:17px;margin:0;display:grid;gap:7px}.entry li::marker{color:var(--accent)}
+    .education-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.edu{padding:23px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.edu-top{display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);color:var(--accent)}.edu h3{font-size:17px;margin:17px 0 5px}.edu p{font-size:12px;color:var(--muted);margin:0}.edu .thesis{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;font-size:11px}
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cert{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.cert-mark{width:34px;height:34px;border-radius:8px;background:#283628;display:grid;place-items:center;color:var(--accent);font:12px var(--mono);flex:none}.cert b{display:block;font-size:11px}.cert small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+    .contact{padding-bottom:80px}.contact-box{background:var(--accent);color:#15200f;border-radius:14px;padding:52px;display:flex;align-items:end;justify-content:space-between;gap:25px;position:relative;overflow:hidden}.contact-box:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #23390c25;border-radius:50%;right:24%;top:-210px;box-shadow:0 0 0 38px #23390c10,0 0 0 78px #23390c08}.contact-box>*{position:relative;z-index:1}.contact-box .section-num{color:#344925}.contact-box h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.07em;line-height:1.04;margin:13px 0}.contact-box p{font-size:13px;max-width:410px;margin:0;color:#34452a}.contact-actions{display:grid;gap:9px;min-width:215px}.contact-button{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#172411;color:#e9f2e4;padding:13px 16px;border-radius:7px;font-size:11px;font-weight:700;transition:.2s}.contact-button:hover{transform:translateX(3px);background:#263a1c}.contact-button span:last-child{color:var(--accent)}footer{border-top:1px solid var(--line);padding:22px 0;color:#849087;font:9px var(--mono)}.footer-inner{display:flex;justify-content:space-between;gap:20px}.footer-inner a{color:var(--accent)}.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:48px;padding:70px 0}.hero-copy{max-width:600px}.visual{justify-self:start;max-width:450px}.about-grid{gap:35px}.skill-grid{grid-template-columns:repeat(2,1fr)}.contact-box{padding:38px;align-items:start;flex-direction:column}.contact-actions{grid-template-columns:1fr 1fr;width:100%}}
+    @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 34px))}.nav{height:64px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:63px;left:0;right:0;padding:18px 24px 22px;background:#101614;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.nav-cta{display:none}.hero{min-height:auto;padding:66px 0 65px}.hero-copy{font-size:14px}.hero-meta{gap:14px}.visual{max-width:none}.orbit-card{padding:19px}.metric{right:17px;padding:9px}.float-tag{right:8px;bottom:6%;font-size:9px}.ticker-inner{justify-content:flex-start}.ticker-inner span{flex:none}section{padding:75px 0}.section-head{align-items:start;flex-direction:column;margin-bottom:30px}.about-grid{grid-template-columns:1fr;gap:24px}.skill-grid{gap:9px}.skill-card{padding:15px;min-height:130px}.projects-grid{grid-template-columns:1fr}.project-art{height:165px}.entry{grid-template-columns:1fr;gap:6px;padding-bottom:35px}.entry-date{padding-top:0}.education-grid,.cert-grid{grid-template-columns:1fr}.contact-box{padding:30px 23px}.contact-actions{grid-template-columns:1fr}.footer-inner{flex-direction:column;gap:8px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    /* Warm, light portfolio palette */
+    :root{color-scheme:light;--bg:#f4f3ec;--panel:#fffefa;--panel2:#e9eee7;--text:#1c2b23;--muted:#64746b;--line:#d8e0d8;--accent:#397653;--accent2:#d4875f}
+    body{background:var(--bg);color:var(--text)}
+    .topbar{background:rgba(244,243,236,.9);border-bottom-color:#d8e0d8}
+    .hero:before{background:radial-gradient(circle,rgba(57,118,83,.12),transparent 68%)}
+    .orbit-card{background:linear-gradient(145deg,#fffefa,#eaf0e9 85%);border-color:#d3dfd4;box-shadow:0 25px 90px #355b3c16}
+    .chart-grid{stroke:#cbd8ce}.chart-line{filter:drop-shadow(0 0 7px #39765344)}.chart-label{color:#718176}
+    .metric{background:#fffefa;border-color:#d3dfd4;color:var(--muted)}
+    .float-tag{background:#fffefa;border-color:#d3dfd4;box-shadow:0 10px 30px #263d2c18}
+    .ticker{background:#e9eee7}
+    .ticker-inner{color:#66766c}
+    .about-card:after{color:#244c3210}
+    .skills{background:#e9eee7;border-color:#d8e0d8}
+    .skill-card:hover{border-color:#8eae91}
+    .project{background:var(--panel)}
+    .project-art,.code-art{background:linear-gradient(145deg,#e8eee7,#f8f7f0)}
+    .project-art:before,.project-art:after{border-color:#3976532c}
+    .weather-sun{background:radial-gradient(circle,#fff4c7,#e5b66c 45%,#d4875f 68%,transparent 70%);box-shadow:0 0 70px #d4875f30}
+    .weather-line{border-color:#397653}
+    .code-art{color:#64746b}
+    .code-art b{color:#a96542}
+    .chips span{color:#53645a;border-color:#d8e0d8}
+    .project-foot{color:#718176}
+    .contact-box{background:#dcebdc;color:#1c2b23}
+    .contact-box:after{border-color:#39765320;box-shadow:0 0 0 38px #3976530d,0 0 0 78px #39765307}
+    .contact-box .section-num{color:#397653}
+    .contact-box p{color:#526459}
+    .contact-button{background:#244b35;color:#f2f5ef}
+    .contact-button:hover{background:#173c29}
+    footer{border-top-color:#d8e0d8;color:#718176}
+    @media(max-width:620px){.navlinks{background:#f4f3ec;border-bottom-color:#d8e0d8}}
+    /* Dark portfolio palette with a fitted full-name headline */
+    :root{color-scheme:dark;--bg:#101614;--panel:#171f1c;--panel2:#1d2823;--text:#edf2ec;--muted:#a3b0a7;--line:#2a3730;--accent:#b8f36b;--accent2:#6ee7b7}
+    body{background:var(--bg);color:var(--text)}
+    .topbar{background:rgba(16,22,20,.88);border-bottom-color:rgba(255,255,255,.07)}
+    .hero:before{background:radial-gradient(circle,rgba(184,243,107,.11),transparent 68%)}
+    .orbit-card{background:linear-gradient(145deg,#1b2821,#121916 70%);border-color:#2a3a30;box-shadow:0 25px 90px #0005}
+    .chart-grid{stroke:#314137}.chart-line{filter:drop-shadow(0 0 8px #b8f36b77)}.chart-label{color:#7f9285}
+    .metric{background:#141c18;border-color:#344438;color:var(--muted)}
+    .float-tag{background:#1e2923;border-color:#354238;box-shadow:0 10px 30px #0006}
+    .ticker{background:#131a17}.ticker-inner{color:#91a096}
+    .about-card:after{color:#ffffff08}
+    .skills{background:#131a17;border-color:var(--line)}
+    .skill-card:hover{border-color:#617448}
+    .project{background:var(--panel)}
+    .project-art,.code-art{background:linear-gradient(145deg,#1c2922,#18201c)}
+    .project-art:before,.project-art:after{border-color:#b8f36b24}
+    .weather-sun{background:radial-gradient(circle,#d8ffa9,#a3df5a 45%,#729d43 68%,transparent 70%);box-shadow:0 0 70px #b8f36b55}
+    .weather-line{border-color:#b8f36b}
+    .code-art{background:#151c18;color:#8ea095}.code-art b{color:#e3bb80}
+    .chips span{color:#aebbb1;border-color:#344038}
+    .project-foot{color:#829087}
+    .contact-box{background:var(--accent);color:#15200f}
+    .contact-box:after{border-color:#23390c25;box-shadow:0 0 0 38px #23390c10,0 0 0 78px #23390c08}
+    .contact-box .section-num{color:#344925}.contact-box p{color:#34452a}
+    .contact-button{background:#172411;color:#e9f2e4}.contact-button:hover{background:#263a1c}
+    footer{border-top-color:var(--line);color:#849087}
+    h1{font-weight:800;font-size:clamp(38px,6.4vw,76px);line-height:1.04;letter-spacing:-.065em;overflow-wrap:normal;word-break:normal;hyphens:none}
+    @media(max-width:620px){.navlinks{background:#101614;border-bottom-color:var(--line)}h1{font-size:clamp(32px,10.4vw,54px);letter-spacing:-.065em}}
+    /* Midnight navy and violet palette inspired by the supplied reference */
+    :root{color-scheme:dark;--bg:#080b18;--panel:#101528;--panel2:#161d35;--text:#f3f2ff;--muted:#a8aec4;--line:#242a43;--accent:#aa7cff;--accent2:#43c9ef}
+    body{background:radial-gradient(ellipse at 1% 0%,rgba(114,62,190,.38),transparent 22%),radial-gradient(ellipse at 92% 3%,rgba(36,111,163,.13),transparent 24%),var(--bg);color:var(--text)}
+    .topbar{background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(105deg,rgba(93,53,157,.67),rgba(12,13,34,.95) 46%,rgba(7,14,25,.96));background-size:36px 36px,36px 36px,cover;border-bottom-color:rgba(164,145,255,.13)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#29c8ef 0%,#7971ef 52%,#dc59c4 100%);color:#101126;font-weight:800;font-size:18px;letter-spacing:-.06em;box-shadow:0 7px 22px #8066ed33}.brand .brand-mark{color:#101126}.brand-copy{display:grid;line-height:1.15;gap:5px}.brand-copy strong{font-size:17px;font-weight:800;letter-spacing:-.03em}.brand-copy small{font:9px var(--mono);letter-spacing:.2em;color:#aeb1ce}
+    .navlinks{color:#afb5cc;font-size:13px;font-weight:700}.navlinks a:hover{color:#fff}.nav-cta{border-color:#444164;color:#f1efff}
+    .hero:before{background:radial-gradient(circle,rgba(133,83,224,.19),transparent 68%)}
+    .button.primary{background:linear-gradient(110deg,#7776ff,#ae68eb);border-color:transparent;color:#fff}.button.primary:hover{background:linear-gradient(110deg,#8c88ff,#c77df5);color:#fff}
+    .orbit-card{background:linear-gradient(145deg,#171a36,#0c1021 75%);border-color:#292a50;box-shadow:0 25px 90px #0007}
+    .chart-grid{stroke:#32304f}.chart-line{stroke:#b084ff;filter:drop-shadow(0 0 8px #a879ff77)}.chart-label{color:#9298b3}
+    .metric{background:#12162b;border-color:#37365d;color:var(--muted)}
+    .float-tag{background:#171a35;border-color:#3a365c;box-shadow:0 10px 30px #0007}
+    .ticker{background:#0d1120;border-color:var(--line)}.ticker-inner{color:#a6acc2}
+    .about-card{background:linear-gradient(145deg,#151932,#101528);border-color:#292e4d}.about-card:after{color:#c1a4ff0a}
+    .skills{background:#0c1020;border-color:var(--line)}
+    .skill-card{background:#11162a;border-color:#272d49}.skill-card:hover{border-color:#7054a3}
+    .tag{color:#c7c8df}
+    .project{background:#11162a;border-color:#282e4a}.project:hover{border-color:#795bb0}
+    .project-art,.code-art{background:linear-gradient(145deg,#191a38,#101426)}
+    .project-art:before,.project-art:after{border-color:#aa7cff30}
+    .weather-sun{background:radial-gradient(circle,#b4f4ff,#46c8f0 43%,#9270fa 69%,transparent 72%);box-shadow:0 0 70px #6b80ff55}
+    .weather-line{border-color:#aa7cff}
+    .code-art{background:#0e1324;color:#a5abc1}.code-art b{color:#e8aeff}
+    .chips span{color:#b6bad0;border-color:#343954}.project-foot{color:#9299b3}
+    .contact-box{background:linear-gradient(115deg,#555fe5,#855de0 52%,#b65dd1);color:#fff}
+    .contact-box:after{border-color:#ffffff23;box-shadow:0 0 0 38px #ffffff0d,0 0 0 78px #ffffff08}
+    .contact-box .section-num,.contact-box p{color:#f0eaff}
+    .contact-button{background:#17142c;color:#fff}.contact-button:hover{background:#252047}.contact-button span:last-child{color:#67d9ff}
+    footer{border-top-color:var(--line);color:#9299b3}
+    h1{font-weight:800;font-size:clamp(40px,7vw,86px);line-height:1.02;letter-spacing:-.065em;overflow-wrap:normal;word-break:normal;hyphens:none}
+    .section-head h2{font-size:clamp(36px,5.1vw,62px);font-weight:800;letter-spacing:-.065em}
+    @media(max-width:620px){.navlinks{background:#0b0e1d;border-bottom-color:var(--line)}.brand-mark{width:40px;height:40px;border-radius:12px}.brand-copy strong{font-size:15px}h1{font-size:clamp(30px,9.6vw,54px);letter-spacing:-.065em}.section-head h2{font-size:clamp(34px,8.8vw,46px)}}
+    main{display:flex;flex-direction:column}
+    #home{order:1}.ticker{order:2}#about{order:3}#education{order:4}#experience{order:5}#skills{order:6}#projects{order:7}#certificates{order:8}#contact{order:9}
   </style>
 </head>
 <body>
-
-<a class="skip-link" href="#haqqinda">Məzmuna keç</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<nav id="topnav" aria-label="Əsas naviqasiya">
-  <a class="logo" href="#top" aria-label="Ana səhifə">
-    <span class="logo-mark">SA</span>
-    <span class="logo-text">Seyfullah<small>Data Scientist</small></span>
-  </a>
-  <div class="nav-links">
-    <a href="#haqqinda">Haqqında</a>
-    <a href="#tehsil">Təhsil və dil</a>
-    <a href="#tecrube">Təcrübə</a>
-    <a href="#bacariqlar">Bacarıqlar</a>
-    <a href="#layiheler">Layihələr və sertifikatlar</a>
-    <a href="#elaqe">Əlaqə</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="hero-grid"></div>
-  <div class="wrap">
-    <div class="status"><span class="dot"></span> Data Science və ML rolları üçün açığam</div>
-    <h1>
-      <span class="line">Seyfullah</span>
-      <span class="line grad-text">Allahverdiyev</span>
-    </h1>
-    <div class="role-line">
-      <span id="typed" aria-live="polite">Data Scientist</span><span class="caret" aria-hidden="true"></span>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar"><nav class="wrap nav" aria-label="Əsas naviqasiya">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">SA</span><span class="brand-copy"><strong>Seyfullah</strong><small>DATA SCIENTIST</small></span></a>
+    <button class="menu-btn" aria-label="Menyunu aç" aria-expanded="false">Menyu</button>
+    <div class="navlinks">
+      <a href="#about">Haqqımda</a><a href="#education">Təhsil &amp; Dil</a><a href="#experience">Təcrübə</a><a href="#skills">Bacarıqlar</a><a href="#projects">Layihələr &amp; Sertifikatlar</a>
     </div>
-    <p class="lead">Statistik modelləşdirmə, maşın öyrənməsi və dərin öyrənmə üzrə işləyirəm. Məlumatdan qərar qəbul etməyə kömək edən modellər qurmağı sevirəm.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#layiheler">Layihələrə bax <span class="arrow">→</span></a>
-      <a class="btn btn-ghost" href="#elaqe">Əlaqə saxla</a>
-      <a class="btn btn-ghost" href="cv.pdf" download>CV-ni yüklə</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><strong>Python · R · SQL</strong><span>Əsas analiz və proqramlaşdırma alətləri</span></div>
-      <div class="stat"><strong>TensorFlow · PyTorch</strong><span>Dərin öyrənmə çərçivələri</span></div>
-      <div class="stat"><strong>MSc · BSc</strong><span>Computer Science və Information Technology</span></div>
-    </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true">Aşağı sürüşdür</div>
-</header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>TensorFlow</span><span>PyTorch</span><span>Keras</span><span>Scikit-learn</span><span>SQL</span><span>R</span><span>SPSS</span><span>Statistical Modeling</span><span>Feature Engineering</span>
-    <span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>TensorFlow</span><span>PyTorch</span><span>Keras</span><span>Scikit-learn</span><span>SQL</span><span>R</span><span>SPSS</span><span>Statistical Modeling</span><span>Feature Engineering</span>
-  </div>
-</div>
-
-<!-- 01 HAQQINDA -->
-<section id="haqqinda">
-  <div class="wrap about-grid">
-    <div class="about-text reveal">
-      <p class="eyebrow"><span class="idx">01</span> Haqqımda</p>
-      <h2>Akademik baza, <span class="grad-text">praktiki təcrübə</span></h2>
-      <div style="margin-top: 32px;">
-        <p class="lead-p">QSS Analytics-də Data Science İntern kimi Python, R və SPSS ilə statistik modelləşdirmə və proqnozlaşdırma apardım. Xam məlumatları təmizlədim və modellərin performansını artırmaq üçün xüsusiyyətlər (features) hazırladım.</p>
-        <p>Magistr tezisimdə dərin öyrənmə metodları ilə hava proqnozunun təkmilləşdirilməsi üzərində işlədim. TensorFlow, Keras və PyTorch üzrə biliyimi DeepLearning.AI və Udemy kursları ilə möhkəmləndirmişəm.</p>
-        <p>Military Administration Institute-da 1 il 4 ay simulyasiya mühitləri üçün verilənlər bazaları və server infrastrukturu üzrə işlədim. Bu təcrübə məlumat intizamı və sistem etibarlılığı baxımından mənə çox şey öyrətdi.</p>
+    <a class="nav-cta" href="#contact">Əlaqə <span>↗</span></a>
+  </nav></header>
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Data Scientist · Bakı, Azərbaycan</div>
+        <h1>Seyfullah<br><em>Allahverdiyev</em></h1>
+        <p class="hero-copy">Salam, mən Seyfullah. Python, statistika və maşın öyrənməsindən istifadə edərək məlumatları anlaşılan nəticələrə və faydalı modellərə çevirirəm.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">Portfolioya bax <span class="arrow">↓</span></a><a class="button" href="mailto:s.allahverdiyev.ds@gmail.com">Mənimlə əlaqə <span class="arrow">↗</span></a></div>
+        <div class="hero-meta"><span><i class="dot"></i> Data Science</span><span>Python · ML · Deep Learning</span><span>Bakı, AZ</span></div>
       </div>
-    </div>
-    <aside class="glass reveal d2" aria-label="Əsas məlumat">
-      <div class="info-item"><strong>Məkan</strong><span>Yasamal, Bakı, Azərbaycan</span></div>
-      <div class="info-divider"></div>
-      <div class="info-item"><strong>Təhsil</strong><span>MSc Computer Science · BSc Information Technology</span></div>
-      <div class="info-divider"></div>
-      <div class="info-item"><strong>Dillər</strong><span>Azərbaycanca (ana dili) · Türkcə (C1) · İngiliscə (B1)</span></div>
-    </aside>
-  </div>
-</section>
-
-<!-- 02 TƏHSİL VƏ DİL -->
-<section id="tehsil" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow"><span class="idx">02</span> Təhsil və dil</p>
-      <h2>Akademik <span class="grad-text">yol</span></h2>
-    </div>
-    <div class="edu-grid">
-      <div class="glass edu-card reveal">
-        <span class="tag">Magistratura</span>
-        <h3>Baku State University · Computer Science</h3>
-        <p>Sentyabr 2021 – Fevral 2023</p>
-        <p style="margin-top: 10px;">Magistr tezisi: Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</p>
+      <div class="visual reveal" aria-label="Məlumat vizuallaşdırması">
+        <div class="orbit-card">
+          <div class="card-top"><span>DATA / INSIGHTS</span><b>● LIVE THINKING</b></div>
+          <svg class="chart" viewBox="0 0 420 330" role="img" aria-label="Nümunəvi trend qrafiki">
+            <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#aa7cff" stop-opacity=".28"/><stop offset="1" stop-color="#aa7cff" stop-opacity="0"/></linearGradient></defs>
+            <path class="chart-grid" d="M0 50H420M0 110H420M0 170H420M0 230H420M0 290H420M70 0V330M140 0V330M210 0V330M280 0V330M350 0V330"/>
+            <path class="chart-area" d="M0 253 C35 239 44 210 75 221 S119 240 145 193 S183 204 213 157 S261 181 288 124 S330 130 350 85 S390 104 420 35 V330 H0Z"/>
+            <path class="chart-line" d="M0 253 C35 239 44 210 75 221 S119 240 145 193 S183 204 213 157 S261 181 288 124 S330 130 350 85 S390 104 420 35"/>
+            <circle class="chart-point" cx="288" cy="124" r="5"/><circle class="chart-point" cx="420" cy="35" r="5"/>
+          </svg>
+          <div class="metric"><strong>DATA →</strong>insight</div><div class="chart-label">PATTERN RECOGNITION / MODELING</div>
+        </div><div class="float-tag"><b>01</b> · Curiosity drives discovery</div>
       </div>
-      <div class="glass edu-card reveal d1">
-        <span class="tag">Bakalavr</span>
-        <h3>Baku Engineering University · Information Technology</h3>
-        <p>Sentyabr 2017 – İyul 2021</p>
-      </div>
-    </div>
-    <div class="langs reveal">
-      <div class="lang"><strong>Azərbaycanca</strong><span>Ana dili</span></div>
-      <div class="lang"><strong>Türkcə</strong><span>Peşəkar səviyyə · C1</span></div>
-      <div class="lang"><strong>İngiliscə</strong><span>Orta səviyyə · B1</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 TƏCRÜBƏ -->
-<section id="tecrube" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow"><span class="idx">03</span> Təcrübə</p>
-      <h2>İş <span class="grad-text">təcrübəsi</span></h2>
-      <p class="sub">Data Science və texniki infrastruktur sahəsində işlədiyim yerlər.</p>
-    </div>
-    <div class="timeline">
-      <div class="t-item reveal">
-        <div class="glass">
-          <span class="t-date">Mart 2025 – İyul 2026</span>
-          <h3>Engineer Instructor</h3>
-          <p class="t-org">Military Administration Institute</p>
-          <ul>
-            <li>Simulyasiya mühitləri üçün verilənlər bazaları qurdu və idarə etdi.</li>
-            <li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırdı və sistemin fasiləsiz işləməsini təmin etdi.</li>
-            <li>Məlumat ehtiyatlarının bütövlüyü üçün backup proseslərini idarə etdi.</li>
-            <li>Çoxbölməli simulyasiya təlimlərini koordinasiya edən avtomatlaşdırılmış idarəetmə və kommunikasiya sistemlərinə nəzarət etdi.</li>
-          </ul>
+    </section>
+    <div class="ticker" aria-label="Texnologiyalar"><div class="wrap ticker-inner"><span><i>✳</i>Python</span><span><i>✳</i>Machine Learning</span><span><i>✳</i>Statistics</span><span><i>✳</i>SQL</span><span><i>✳</i>TensorFlow</span><span><i>✳</i>Data Analysis</span></div></div>
+    <section class="wrap" id="about">
+      <div class="section-head reveal"><div><div class="section-num">01 / Haqqımda</div><h2>Məlumatı anlamaq.<br>Problemi həll etmək.</h2></div><p class="section-note">Analitik düşüncə ilə texniki təcrübənin kəsişməsində işləyirəm.</p></div>
+      <div class="about-grid">
+        <div class="about-card reveal"><div class="mono">QISA TƏQDİMAT / 2026</div><h3>Data ilə işləyən, sistemləri də anlayan mütəxəssis.</h3><p>Akademik təhsilimi real mühitdə topladığım texniki təcrübə ilə birləşdirirəm.</p></div>
+        <div class="about-text reveal"><p>Data Science sahəsində akademik və praktiki biliklərə malikəm. QSS Analytics-də təcrübəçi olaraq Python, R və SPSS vasitəsilə məlumatların təhlili, statistik modelləşdirmə və məlumatların hazırlanması üzərində çalışmışam.</p><p>Hərbi simulyasiya təlimləri mühitində isə məlumat bazaları, server və şəbəkə infrastrukturu, ehtiyat nüsxələr və idarəetmə sistemlərinin fasiləsiz işləməsinə dəstək vermişəm. Bu təcrübə məlumatın yalnız modeldə deyil, onu saxlayan sistemlərdə də necə hərəkət etdiyini anlamağa kömək edir.</p>
+          <div class="facts"><div class="fact"><small>İxtisas</small><b>Data Science</b></div><div class="fact"><small>Yerləşmə</small><b>Bakı, Azərbaycan</b></div><div class="fact"><small>Tədqiqat mövzusu</small><b>Hava proqnozu · Deep Learning</b></div><div class="fact"><small>İş yanaşması</small><b>Analitik · Komanda yönümlü</b></div></div>
         </div>
       </div>
-      <div class="t-item reveal">
-        <div class="glass">
-          <span class="t-date">Avqust 2022 – Noyabr 2022</span>
-          <h3>Data Science Intern</h3>
-          <p class="t-org">QSS Analytics</p>
-          <ul>
-            <li>Python, R və SPSS ilə məlumat analizi, statistik modelləşdirmə və proqnozlaşdırma apardı.</li>
-            <li>Xam məlumatları təmizlədi və modelin performansını artırmaq üçün xüsusiyyətlər hazırladı.</li>
-            <li>R və SPSS üzrə kurs iştirakçılarına praktiki tapşırıqlarda mentorluq etdi.</li>
-          </ul>
-        </div>
+    </section>
+    <section class="skills" id="skills"><div class="wrap">
+      <div class="section-head reveal"><div><div class="section-num">04 / Bacarıqlar</div><h2>İş alətlərim.</h2></div><p class="section-note">Məlumatın hazırlanmasından model qurulmasına qədər.</p></div>
+      <div class="skill-grid">
+        <article class="skill-card reveal"><div class="skill-icon">01</div><h3>Proqramlaşdırma</h3><p>Analiz, məlumat emalı və modelləşdirmə üçün.</p></article>
+        <article class="skill-card reveal"><div class="skill-icon">02</div><h3>Maşın öyrənməsi</h3><p>Proqnozlaşdırma və verilənlərdən öyrənən yanaşmalar.</p></article>
+        <article class="skill-card reveal"><div class="skill-icon">03</div><h3>Statistika</h3><p>Statistik modelləşdirmə və analitik interpretasiya.</p></article>
+        <article class="skill-card reveal"><div class="skill-icon">04</div><h3>Məlumat infrastrukturu</h3><p>Verilənlər bazası, server, şəbəkə və backup.</p></article>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 BACARIQLAR -->
-<section id="bacariqlar" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow"><span class="idx">04</span> Bacarıqlar</p>
-      <h2>Texniki alətlər <span class="grad-text">və metodlar</span></h2>
-      <p class="sub">İşimdə istifadə etdiyim proqramlaşdırma dilləri, kitabxanalar və analitik yanaşmalar.</p>
-    </div>
-    <div class="bento">
-      <div class="glass reveal">
-        <div class="icon">Py</div>
-        <h3>Proqramlaşdırma və verilənlər</h3>
-        <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">SPSS</span></div>
+      <div class="skill-tags reveal"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">SPSS</span><span class="tag">Scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">PyTorch</span><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Data Analysis</span><span class="tag">Statistical Modeling</span></div>
+    </div></section>
+    <section class="wrap" id="projects">
+      <div class="section-head reveal"><div><div class="section-num">05 / Layihələr</div><h2>Tədqiqat və layihələr.</h2></div><p class="section-note">CV-də qeyd olunan iş və tədqiqat istiqamətləri əsasında.</p></div>
+      <div class="projects-grid">
+        <article class="project reveal"><div class="project-art"><div class="weather-sun"></div><div class="weather-line"></div></div><div class="project-body"><div class="project-meta">MAGİSTR DİSSERTASİYASI · TƏDQİQAT</div><h3>Dərin öyrənmə ilə hava proqnozu</h3><p>Magistr dissertasiyası dərin öyrənmə metodlarından istifadə edərək hava proqnozunun təkmilləşdirilməsinə həsr olunub. Tədqiqat istiqaməti zaman üzrə dəyişən hava məlumatlarının modelləşdirilməsini əhatə edir.</p><div class="chips"><span>Deep Learning</span><span>Forecasting</span><span>Weather Data</span></div><div class="project-foot"><span>BDU · Kompüter Elmləri</span><b>TƏDQİQAT İSTİQAMƏTİ ↗</b></div></div></article>
+        <article class="project reveal"><div class="code-art"><div><i class="code-dot"></i>data_workflow.py</div><div><span>data</span> = load_dataset(source)</div><div>clean = <b>preprocess</b>(data)</div><div>features = <b>build_features</b>(clean)</div><div>model.fit(features, target)</div><div><span>report</span> = evaluate(model)</div></div><div class="project-body"><div class="project-meta">QSS ANALYTICS · TƏCRÜBƏ</div><h3>Məlumat təhlili və modelləşdirmə</h3><p>Python ilə məlumatların təhlili, statistik modelləşdirmə və proqnozlaşdırma işləri. Xam məlumat dəstlərinin təmizlənməsi və model təliminə uyğun hazırlanması.</p><div class="chips"><span>Python</span><span>R</span><span>SPSS</span><span>Data Cleaning</span></div><div class="project-foot"><span>Data Science Intern</span><b>AVQ 2022 — NOY 2022</b></div></div></article>
+        <article class="project reveal"><div class="code-art"><div><i class="code-dot"></i>simulation_systems</div><div><span>database</span> → maintained</div><div><span>server</span> → monitored</div><div><span>network</span> → supported</div><div><span>backup</span> → managed</div><div>training systems: <b>operational</b></div></div><div class="project-body"><div class="project-meta">HƏRBİ SİMULYASİYA · TEXNİKİ SİSTEMLƏR</div><h3>Təlim sistemləri və məlumat bazaları</h3><p>Simulyasiya təlimləri üçün məlumat bazalarının qurulması və idarəsi; server, şəbəkə və multimedia avadanlıqlarının texniki xidməti; ehtiyat nüsxələrin idarə edilməsi.</p><div class="chips"><span>Databases</span><span>Server & Network</span><span>Backup</span><span>Systems Support</span></div><div class="project-foot"><span>Mühəndis-təlimatçı</span><b>APR 2025 — İYL 2026</b></div></div></article>
+        <article class="project reveal"><div class="code-art"><div><i class="code-dot"></i>learning_support</div><div><span>mentor</span>(learners, ["R", "SPSS"])</div><div>for task in practical_tasks:</div><div>　guide(task)</div><div>　solve(technical, analytical)</div><div><b>learning through practice</b></div></div><div class="project-body"><div class="project-meta">MENTORLUQ · R VƏ SPSS</div><h3>Praktiki analitika üzrə mentorluq</h3><p>Kurs iştirakçılarına R və SPSS üzrə mentorluq, praktiki tapşırıqlara rəhbərlik və texniki-analitik çətinliklərin həllinə kömək.</p><div class="chips"><span>R</span><span>SPSS</span><span>Mentoring</span><span>Problem Solving</span></div><div class="project-foot"><span>Praktiki təlim dəstəyi</span><b>ANALİTİK BACARIQLAR ↗</b></div></div></article>
       </div>
-      <div class="glass wide reveal d1">
-        <div class="icon">ML</div>
-        <h3>Maşın və dərin öyrənmə</h3>
-        <div class="chips">
-          <span class="chip">Machine Learning</span><span class="chip">Deep Learning</span>
-          <span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span>
-          <span class="chip">Keras</span><span class="chip">PyTorch</span>
-        </div>
+    </section>
+    <section class="skills" id="experience"><div class="wrap">
+      <div class="section-head reveal"><div><div class="section-num">03 / Təcrübə</div><h2>İş tarixçəm.</h2></div><p class="section-note">Analitika və texniki əməliyyatlar üzrə təcrübə.</p></div>
+      <div class="timeline">
+        <article class="entry reveal"><div class="entry-date">APR 2025 — İYL 2026</div><div><h3>Mühəndis-təlimatçı</h3><h4>Hərbi İdarəetmə İnstitutu</h4><ul><li>Hərbi simulyasiya mühitləri üçün məlumat bazalarını qurmaq və idarə etmək.</li><li>Server, şəbəkə və multimedia avadanlıqlarını quraşdırmaq və texniki xidmət göstərmək.</li><li>Məlumatların, məlumat bazalarının və sistemlərin ehtiyat nüsxələrini idarə etmək.</li><li>Simulyasiya təlimlərini dəstəkləyən idarəetmə və rabitə sistemlərinə nəzarət etmək.</li></ul></div></article>
+        <article class="entry reveal"><div class="entry-date">AVQ 2022 — NOY 2022</div><div><h3>Data Science təcrübəçisi</h3><h4>QSS Analytics</h4><ul><li>Python ilə məlumat təhlili, statistik modelləşdirmə, maşın öyrənməsi və proqnozlaşdırma işlərində iştirak etmək.</li><li>Xam məlumatları təmizləmək və model təlimi üçün hazırlamaq.</li><li>Kurs iştirakçılarına R və SPSS üzrə mentorluq etmək, praktiki tapşırıqlara dəstək vermək.</li></ul></div></article>
       </div>
-      <div class="glass reveal">
-        <div class="icon">An</div>
-        <h3>Analitika</h3>
-        <div class="chips">
-          <span class="chip">Statistical Modeling</span><span class="chip">Data Analysis</span>
-          <span class="chip">Feature Engineering</span><span class="chip">Predictive Forecasting</span>
-        </div>
+    </div></section>
+    <section class="wrap" id="education">
+      <div class="section-head reveal"><div><div class="section-num">02 / Təhsil &amp; Dil</div><h2>Təhsil və dil biliklərim.</h2></div><p class="section-note">İnformasiya texnologiyalarından kompüter elmlərinə.</p></div>
+      <div class="education-grid">
+        <article class="edu reveal"><div class="edu-top"><span>MAGİSTRATURA</span><span>2021 — 2023</span></div><h3>Kompüter Elmləri</h3><p>Bakı Dövlət Universiteti</p><div class="thesis"><b>Dissertasiya:</b> Dərin öyrənmə metodlarından istifadə edərək hava proqnozunun təkmilləşdirilməsi</div></article>
+        <article class="edu reveal"><div class="edu-top"><span>BAKALAVR</span><span>2017 — 2021</span></div><h3>İnformasiya Texnologiyaları</h3><p>Bakı Mühəndislik Universiteti</p><div class="thesis">Təhsil istiqaməti: informasiya texnologiyaları</div></article>
       </div>
-      <div class="glass wide reveal d1">
-        <div class="icon">+</div>
-        <h3>Şəxsi keyfiyyətlər</h3>
-        <div class="chips">
-          <span class="chip">Problem-Solving</span><span class="chip">Analytical Thinking</span>
-          <span class="chip">Team Collaboration</span><span class="chip">Adaptability</span>
-        </div>
+      <div class="section-head reveal" style="margin-top:34px;margin-bottom:20px"><div><div class="section-num">DİL BİLİKLƏRİ</div><h2>Ünsiyyət.</h2></div></div>
+      <div class="skill-tags reveal"><span class="tag">Azərbaycan dili · Ana dili</span><span class="tag">Türk dili · C1</span><span class="tag">İngilis dili · B1</span></div>
+    </section>
+    <section class="skills" id="certificates"><div class="wrap">
+      <div class="section-head reveal"><div><div class="section-num">SERTİFİKATLAR</div><h2>Davamlı öyrənmə.</h2></div><p class="section-note">CV-də qeyd olunan kurs və sertifikatlar.</p></div>
+      <div class="cert-grid">
+        <div class="cert reveal"><div class="cert-mark">PY</div><div><b>Python: Data Science and Machine Learning</b><small>Udemy</small></div></div>
+        <div class="cert reveal"><div class="cert-mark">AI</div><div><b>Introduction to TensorFlow for AI, ML and Deep Learning</b><small>DeepLearning.AI</small></div></div>
+        <div class="cert reveal"><div class="cert-mark">CNN</div><div><b>Convolutional Neural Networks in TensorFlow</b><small>DeepLearning.AI</small></div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 LAYİHƏLƏR VƏ SERTİFİKATLAR -->
-<section id="layiheler" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow"><span class="idx">05</span> Layihələr və sertifikatlar</p>
-      <h2>Seçilmiş <span class="grad-text">işlər</span></h2>
-      <p class="sub">Akademik işlərimdən seçmə və aldığım sertifikatlar.</p>
-    </div>
-    <article class="feature reveal">
-      <span class="badge">Magistr tezisi · Baku State University</span>
-      <h3>Dərin öyrənmə ilə hava proqnozunun təkmilləşdirilməsi</h3>
-      <p class="desc">Dərin öyrənmə metodlarının hava proqnozunun dəqiqliyini artırmaq imkanlarını araşdırdığım magistr tezisi.</p>
-      <div class="chips">
-        <span class="chip">Python</span><span class="chip">Deep Learning</span><span class="chip">TensorFlow</span>
-      </div>
-      <a class="link-arrow" href="https://github.com/Seyfullah12dr" target="_blank" rel="noopener">GitHub-da bax <span>→</span></a>
-    </article>
-    <p class="project-note reveal">Portfolio-nu genişləndirmək üçün digər layihələrin (təsvir, dataset, nəticə və GitHub linki) əlavə edilməsi tövsiyə olunur.</p>
-
-    <h3 class="sub-title reveal">Sertifikatlar</h3>
-    <div class="cert-list reveal">
-      <div class="cert">
-        <div class="cert-ico">Py</div>
-        <div><h4>Python: Data Science and Machine Learning</h4><p>Udemy</p></div>
-      </div>
-      <div class="cert">
-        <div class="cert-ico">TF</div>
-        <div><h4>Introduction to TensorFlow for AI, Machine Learning and Deep Learning</h4><p>DeepLearning.AI</p></div>
-      </div>
-      <div class="cert">
-        <div class="cert-ico">CNN</div>
-        <div><h4>Convolutional Neural Networks in TensorFlow</h4><p>DeepLearning.AI</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 ƏLAQƏ -->
-<section id="elaqe" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="contact-hero reveal">
-      <p class="eyebrow" style="justify-content: center;"><span class="idx">06</span> Əlaqə</p>
-      <h2>Birlikdə <span class="grad-text">işləyək</span></h2>
-      <p class="sub">Data Science və ML rolları, layihə əməkdaşlığı və ya sadəcə söhbət üçün yazın.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="mailto:s.allahverdiyev.ds@gmail.com">E-poçt göndər <span class="arrow">→</span></a>
-        <a class="btn btn-ghost" href="https://linkedin.com/in/aseyfullah" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/Seyfullah12dr" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="contact-meta">
-        <span>s.allahverdiyev.ds@gmail.com</span>
-        <span>Yasamal, Bakı</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 Seyfullah Allahverdiyev</span>
-    <span>Bakı, Azərbaycan</span>
-  </div>
-</footer>
-
-<a class="to-top" id="toTop" href="#top" aria-label="Yuxarı qayıt">↑</a>
-
-<script>
-  document.documentElement.classList.add('js');
-
-  // Reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Scroll: progress, naviqasiya, aktiv link, yuxarı düymə
-  const progress = document.getElementById('progress');
-  const nav = document.getElementById('topnav');
-  const toTop = document.getElementById('toTop');
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
-
-  function onScroll() {
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-    nav.classList.toggle('scrolled', y > 40);
-    toTop.classList.toggle('show', y > 700);
-    let current = -1;
-    targets.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= 180) current = i; });
-    links.forEach((a, i) => a.classList.toggle('active', i === current));
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Yazılma effekti: yalnız CV-dəki sahələr
-  const phrases = ['Data Scientist', 'Maşın öyrənməsi mütəxəssisi', 'Dərin öyrənmə üzrə işləyən'];
-  const el = document.getElementById('typed');
-  let p = 0, c = 0, del = false;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function type() {
-    const word = phrases[p];
-    el.textContent = word.slice(0, c);
-    if (!del && c < word.length) { c++; return setTimeout(type, 70); }
-    if (!del && c === word.length) { del = true; return setTimeout(type, 1800); }
-    if (del && c > 0) { c--; return setTimeout(type, 35); }
-    del = false; p = (p + 1) % phrases.length; setTimeout(type, 300);
-  }
-  if (!reduce) type();
-</script>
-
+    </div></section>
+    <section class="wrap contact" id="contact"><div class="contact-box reveal"><div><div class="section-num">NÖVBƏTİ ADDIM</div><h2>Birlikdə işləyək.</h2><p>Data Science, analitika və maşın öyrənməsi üzrə imkanlar və əməkdaşlıq üçün mənə yazın.</p></div><div class="contact-actions"><a class="contact-button" href="mailto:s.allahverdiyev.ds@gmail.com"><span>E-poçt göndər</span><span>↗</span></a><a class="contact-button" href="https://www.linkedin.com/in/aseyfullah" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>↗</span></a><a class="contact-button" href="https://github.com/Seyfullah12dr" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>↗</span></a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Seyfullah Allahverdiyev · Bakı, Azərbaycan</span><span>HTML · CSS · JavaScript <a href="#home">Yuxarı ↑</a></span></div></footer>
+  <script>
+    const menu=document.querySelector('.menu-btn'), links=document.querySelector('.navlinks');
+    menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Bağla':'Menyu'});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menyu'}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
